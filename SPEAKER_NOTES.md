@@ -1,8 +1,8 @@
 # Konuşmacı notları
 
-Ana akış 20 dakika. Aynı notlar sunucu ekranında da görünür; katılımcı ve projektör ekranında görünmez.
+Ana akış 20 dakika. Aynı notlar telefonda `?mode=notlar` adresinde de açılır; sınıf ekranında görünmez.
 
-Etkinlik tuşu **O**: aç → kapat → açıkla → sıradaki soruyu aç.
+Tek tuş **→**: soruyu aç → kapat → sonucu göster → sonraki soru → sonraki slayt. Uzaktan kumanda da çalışır.
 
 ### 1. Yapay Zekâ ve Tasarım
 
@@ -20,8 +20,8 @@ Etkinlik tuşu **O**: aç → kapat → açıkla → sıradaki soruyu aç.
 
 **01:00–02:05** (65 sn)
 
-- Önce estetik sorusunu aç (O tuşu). 25 saniye yeter. Kapat ve açıkla.
-- O tuşuna yeniden bas: “Hangisini insan tasarladı?” açılır.
+- → tuşu sırayla soruyu açar, kapatır, sonucu gösterir. Önce estetik sorusu gelir.
+- Sonuçtan sonra → yeniden: “Hangisini insan tasarladı?” açılır.
 - Üretici bilgisi yalnızca bu ikinci soru açıklanınca görünür.
 
 Sorular: Hangisi daha estetik? · Hangisi daha yaratıcı? (yedek) · Hangisini insan tasarladı?
@@ -126,8 +126,8 @@ Sorular: Hangisi daha estetik? (yedek) · Hangisi daha yaratıcı? (yedek) · Ha
 
 **07:50–10:30** (160 sn)
 
-- Etkinliği aç, 60–90 saniye bekle. Kelimeler isimlerle birlikte düşer.
-- Uygunsuz kelimeyi sağdaki listeden gizle.
+- → ile kelimeleri topla, 60–90 saniye bekle. Kelimeler isimlerle birlikte düşer.
+- Uygunsuz kelimeye tıkla, ekrandan kalkar. Fareyi oynatınca çıkan “Gizlenenler” ile geri gelir.
 - Kapatınca soru değişir. Buluttan iki kelime seç ve sahibine sor.
 - Zaman kalırsa “deneyim” ve “niyet” gibi kelimeleri ayır.
 

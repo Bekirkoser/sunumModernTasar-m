@@ -52,7 +52,7 @@ class Cloud{
     const n=list.length,scales=[2.8,2.4,2.1,1.75,1.45,1.2,1,.84,.7,.6].filter(s=>s<=(n<4?2.8:n<8?2.4:n<14?1.75:1.45));
     let ok=false;if(this.scale&&scales.includes(this.scale))ok=this.layout(list,max,this.scale,W,H,true)||this.layout(list,max,this.scale,W,H,false);
     if(!ok)for(const s of scales){if(this.layout(list,max,s,W,H,false)){ok=true;this.scale=s;break}}
-    if(!ok){this.scale=scales.at(-1);this.paged(list,max,W,H)}else{this.pages=1;this.page=0;list.forEach(i=>i.pg=0)}
+    if(!ok){this.scale=scales.at(-1);this.paged(list,max,W,H)}else{this.pages=1;this.page=0;list.forEach(i=>i.pg=0);if(list.length){const x0=Math.min(...list.map(i=>i.x)),x1=Math.max(...list.map(i=>i.x+i.bw)),y0=Math.min(...list.map(i=>i.y)),y1=Math.max(...list.map(i=>i.y+i.bh)),dx=(W-x0-x1)/2,dy=(H-y0-y1)/2;list.forEach(i=>{i.x+=dx;i.y+=dy})}}
     this.show();requestAnimationFrame(()=>requestAnimationFrame(()=>list.forEach(i=>i.n.classList.remove('new'))))}
   size(it,max,s){const f=Math.round((46+(it.names.length-1)*46/Math.max(2,max-1)*Math.min(1,(max-1)/3)+Math.min(it.names.length-1,6)*5)*s);const b=it.n.firstChild;if(it.f!==f){b.style.fontSize=f+'px';it.f=f}it.nb.style.fontSize=Math.max(22,Math.round(26*Math.min(1.25,s)))+'px';it.bw=it.n.offsetWidth+26;it.bh=it.n.offsetHeight+16}
   fits(it,x,y,placed,W,H){if(x<0||y<0||x+it.bw>W||y+it.bh>H)return false;return!placed.some(p=>x<p.x+p.bw&&x+it.bw>p.x&&y<p.y+p.bh&&y+it.bh>p.y)}

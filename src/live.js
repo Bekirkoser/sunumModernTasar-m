@@ -193,13 +193,11 @@ const Aud={
   }
 };
 
-/* ───────── Sunucu ───────── */
-/* Aynı origin dışına mesaj gitmez. file:// altında origin "null" olduğundan yalnızca yerel prova için gevşetilir. */
-const ORG=location.protocol==='file:'?'*':location.origin;
-const sameOrigin=e=>location.protocol==='file:'||e.origin===location.origin;
-const planEnd=i=>SLIDES.slice(0,Math.min(i+1,MAIN)).reduce((a,s)=>a+(s.sec||0),0);
+/* ───────── Sunucu: ekranın kendisi sunumdur, doğrudan sınıfla paylaşılır ─────────
+   Ekranda hiçbir zaman not, açıklanmamış sonuç ya da katılımcı listesi görünmez. */
+const fullscreen=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})};
 const Host={
-  i:0,st:null,rows:[],hidden:new Set(),mirror:true,busy:false,wins:new Set(),
+  i:0,st:null,rows:[],hidden:new Set(),busy:false,
   async init(){
     try{
       this.sb=makeClient('sunucu');const{data}=await this.sb.auth.getSession();
@@ -213,48 +211,44 @@ const Host={
       try{this.sb??=makeClient('sunucu');const{error}=await this.sb.auth.signInWithPassword({email:m.value.trim(),password:p.value});if(error)throw error;p.value='';await this.init()}
       catch(x){err.textContent=trErr(x);b.disabled=false}};
     page('gate',el('main',{},brand(),el('form',{class:'form',onsubmit:submit},el('h1',{text:'Sunucu girişi'}),el('label',{for:'em',text:'E-posta'}),m,el('label',{for:'pw',text:'Şifre'}),p,err,b,
-      el('p',{class:'hint',text:'Hesap, Supabase panelinde Authentication → Users bölümünden oluşturulur. Şifren bu sayfada saklanmaz.'})),el('a',{class:'lnk',href:'?mode=izle',text:'Slaytları bağlantısız izle'})));
+      el('p',{class:'hint',text:'Ekranını paylaşmadan önce giriş yap. Hesap, Supabase panelinde Authentication → Users bölümünden oluşturulur.'})),el('a',{class:'lnk',href:'?mode=izle',text:'Slaytları bağlantısız izle'})));
   },
   lobby(msg){
     const err=el('p',{class:'err',role:'alert',text:msg||''}),b=el('button',{class:'btn big',text:'Yeni oda oluştur'});
     b.onclick=async()=>{b.disabled=true;
       try{const{data,error}=await this.sb.rpc('presentation_api',{p_action:'create',p_payload:{title:'Yapay Zekâ ve Tasarım',presentation_key:'yapay-zeka-ve-tasarim'}});if(error)throw error;const sv={sid:data.session_id,code:data.join_code};store.set('host',sv);this.enter(sv)}
       catch(e){err.textContent=trErr(e);b.disabled=false}};
-    page('gate',el('main',{},brand(),el('div',{class:'form'},el('h1',{text:'Ders için oda aç'}),el('p',{text:'Oda açılınca katılım QR kodu hazırlanır. Oda 12 saat açık kalır ve en fazla 100 kişi alır.'}),
+    page('gate',el('main',{},brand(),el('div',{class:'form'},el('h1',{text:'Ders için oda aç'}),el('p',{text:'Oda açılınca QR kodlu açılış slaytı gelir. Ekranını paylaş, F ile tam ekran yap. Oda 12 saat açık kalır ve en fazla 100 kişi alır.'}),
       isPublic()?null:el('p',{class:'warnbox',text:'Bu sayfa herkese açık bir HTTPS adresinde değil. Telefonlar QR koduyla buraya ulaşamaz; canlı derste yayınlanan adresi kullan.'}),err,b),
       el('button',{class:'lnk',text:'Sunucu hesabından çık',onclick:async()=>{await this.sb.auth.signOut({scope:'local'});this.login()}})));
   },
   enter(sv){
     this.sid=sv.sid;this.code=sv.code;const l=store.get('yerel:'+sv.sid,{});
-    this.hidden=new Set(l.hidden||[]);this.mirror=l.mirror!==false;this.shown=l.shown||[];this.t0=l.t0||0;this.ret=l.ret??null;this.rows=[];this.st=null;this.xk='';this.nk=null;this.mi=null;
+    this.hidden=new Set(l.hidden||[]);this.shown=l.shown||[];this.asked=l.asked||[];this.t0=l.t0||0;this.ret=l.ret??null;this.rows=[];this.st=null;this.xk='';
     this.ui();
     this.link=new Link(this.sb,sv.sid,{gap:450,onState:s=>this.state(s),onStatus:(o,r)=>this.conn(o,r),onGone:e=>{this.leave();this.lobby(trErr(e))}});
     this.link.start();
   },
-  keep(){store.set('yerel:'+this.sid,{hidden:[...this.hidden],mirror:this.mirror,shown:this.shown,t0:this.t0,ret:this.ret})},
-  leave(){this.link?.stop();store.del('host');store.del('yerel:'+this.sid);this.wins.forEach(w=>{try{w.postMessage({yzt:'bye'},ORG)}catch{}})},
-  conn(ok,rt){const c=$('#hconn');if(c){c.textContent=ok===false?'Bağlantı koptu, yeniden deneniyor':rt?'Canlı bağlı':'Bağlı (yedek yoklama)';c.className='conn '+(ok===false?'bad':rt?'ok':'mid')}},
+  keep(){store.set('yerel:'+this.sid,{hidden:[...this.hidden],shown:this.shown,asked:this.asked,t0:this.t0,ret:this.ret})},
+  leave(){this.link?.stop();store.del('host');store.del('yerel:'+this.sid)},
+  conn(ok,rt){const c=$('#hconn'),n=$('#hnet');if(n)n.hidden=ok!==false;if(c){c.textContent=ok===false?'Bağlantı yok':rt?'Bağlı':'Bağlı (yedek)';c.className='conn '+(ok===false?'bad':rt?'ok':'mid')}},
   ui(){
     const b=(t,f,c='btn ghost',x={})=>el('button',{class:c,type:'button',onclick:f,text:t,...x});
-    page('host',
-      el('header',{},el('b',{class:'hcode',id:'hcode'}),el('span',{id:'hcount',class:'hcount'}),el('span',{id:'hconn',class:'conn',role:'status',text:'Bağlanıyor…'}),el('div',{class:'clock',id:'hclock'}),
-        b('Projektörü aç',()=>this.openStage(),'btn'),b('QR ve katılım',()=>this.panel('qr')),b('Slaytlar',()=>this.panel('all')),b('Oturum',()=>this.panel('end'))),
-      el('main',{},
-        el('section',{class:'hleft'},el('div',{class:'hprev',id:'hprev'}),
-          el('div',{class:'hnav'},b('← Geri',()=>this.move(-1),'btn ghost',{id:'hback'}),el('span',{id:'hpos'}),b('İleri →',()=>this.move(1),'btn',{id:'hnext'})),
-          el('div',{class:'hnextrow'},el('div',{class:'hmini',id:'hmini'}),el('div',{},el('p',{id:'hnx'}),el('p',{class:'keys',text:'← → slayt · O etkinlik adımı · P projektör · S slaytlar'})))),
-        el('section',{class:'hright'},el('div',{id:'hact'}),el('div',{id:'hmod'}),el('div',{id:'hnotes'}))));
-    this.prev=new Stage($('#hprev'));this.mini=new Stage($('#hmini'));clearInterval(this.ct);this.ct=setInterval(()=>this.tick(),500);
+    page('sahne',el('div',{id:'st'}),el('div',{id:'hnet',hidden:true,text:'Bağlantı yok, yeniden deneniyor'}),
+      el('nav',{class:'hbar',id:'hbar','aria-label':'Sunum kontrolleri'},b('←',()=>this.back(),'btn ghost',{id:'hback','aria-label':'Önceki slayt'}),b('',()=>this.next(),'btn',{id:'hnext'}),el('span',{id:'hpos'}),el('span',{id:'hconn',class:'conn'}),el('span',{id:'hclock',class:'clock'}),
+        b('Sorular',()=>this.panel('ask'),'btn ghost',{id:'hask'}),b('Gizlenenler',()=>this.panel('hid'),'btn ghost',{id:'hhid'}),b('QR',()=>this.panel('qr')),b('Slaytlar',()=>this.panel('all')),b('Oturum',()=>this.panel('end')),b('Tam ekran',fullscreen)));
+    this.stage=new Stage($('#st'),{live:true});
+    /* Kelimeye tıklayınca projeksiyondan gizlenir. */
+    $('#st').addEventListener('click',e=>{const c=e.target.closest?.('.cw');const w=c&&[...(this.stage.cur._cloud?.items.values()||[])].find(x=>x.n===c)?.w;if(w){this.hidden.add(w);this.keep();this.draw()}});
+    const wake=()=>{document.body.classList.add('mv');clearTimeout(this.mt);this.mt=setTimeout(()=>{if(!$('#hbar:hover')&&!$('#hbar:focus-within'))document.body.classList.remove('mv')},2200)};
+    $('#st').addEventListener('mousemove',wake);$('#hbar').addEventListener('mousemove',wake);$('#hbar').addEventListener('focusin',wake);$('#st').addEventListener('touchstart',wake,{passive:true});wake();
+    clearInterval(this.ct);this.ct=setInterval(()=>this.tick(),500);
   },
-  tick(){
-    const c=$('#hclock');if(!c)return clearInterval(this.ct);
-    if(!this.t0||this.st?.phase==='lobby'){c.textContent='00:00 / 20:00';return}
-    const e=(srvNow()-this.t0)/1000,plan=planEnd(this.i);
-    c.textContent=clock(e)+' / 20:00';c.className='clock'+(e>1200?' over':e-plan>45?' late':'');c.title='Bu slaydın planlanan bitişi '+clock(plan);
-  },
+  tick(){const c=$('#hclock');if(!c)return clearInterval(this.ct);if(!this.t0||this.st?.phase==='lobby')return setText(c,'');const e=(srvNow()-this.t0)/1000;setText(c,clock(e));c.className='clock'+(e>1200?' over':'')},
   state(s){
     const first=!this.st;this.st=s;this.code=s.join_code||this.code;this.i=SLIDES[s.slide_index]?s.slide_index:0;const a=s.activity;
     if(a?.status==='revealed'&&a.kind==='poll'&&!this.shown.includes(a.id)){this.shown.push(a.id);this.keep()}
+    if(a){const k=this.i+a.prompt;if(!this.asked.includes(k)){this.asked.push(k);this.keep()}}
     if(s.phase==='presenting'&&!this.t0){this.t0=srvNow();this.keep()}
     const S=SLIDES[this.i],k=[a?.id,a?.status,a?.response_count,this.i].join();
     if(k!==this.xk&&(first||a?.kind==='word_cloud'||S.kind==='final'||(a&&a.status!=='open'))){this.xk=k;this.pull()}
@@ -268,7 +262,7 @@ const Host={
     finally{this.px=false;if(this.pa){this.pa=false;setTimeout(()=>this.pull(),500)}}
   },
   cloudRows(){const c=this.rows.filter(r=>r.kind==='word_cloud'),a=this.st?.activity,id=a?.kind==='word_cloud'?a.id:c.at(-1)?.activity_id;return c.filter(r=>r.activity_id===id)},
-  /* Her soru için açıklanan son etkinliğin sonucu. Açıklanmayanlar projektöre gitmez. */
+  /* Her soru için açıklanan son etkinliğin sonucu. Açıklanmayanlar ekrana gelmez. */
   results(){
     const m=new Map();
     for(const r of this.rows)if(r.kind==='poll'&&this.shown.includes(r.activity_id)){
@@ -278,91 +272,66 @@ const Host={
     return [...m.values()].sort((a,b)=>a.slide-b.slide).map(({id,v,...o})=>({...o,results:Object.entries(v).map(([value,count])=>({value,count}))}));
   },
   truths(res){const t=new Set(res.filter(r=>r.tr).map(r=>SLIDES[r.slide].id)),a=this.st.activity;if(a?.status==='revealed'&&defOf(this.i,a.prompt)?.truth)t.add(SLIDES[this.i].id);return[...t]},
-  /* Projektöre giden veri: yalnızca gösterilmesi onaylanan alanlar. Yetki, token, gizlenen kelime gitmez. */
+  /* Ekrana çizilecek veri: yalnızca sınıfın görmesi uygun olan alanlar. */
   snap(){
     const s=this.st,a=actOf(s),res=this.results();
-    return{mode:'stage',phase:s.phase,i:this.i,count:s.participant_count,code:this.code,join:joinURL(this.code),offset:srvOffset,res,truth:this.truths(res),
+    return{mode:'stage',phase:s.phase,i:this.i,count:s.participant_count,code:this.code,join:joinURL(this.code),res,truth:this.truths(res),
       act:a&&{slide:a.slide,kind:a.kind,prompt:a.prompt,status:a.status,closes_at:a.closes_at,response_count:a.response_count,results:a.status==='revealed'?a.results:null},
-      cloud:{words:this.mirror?Cloud.words(this.cloudRows(),this.hidden):[]}};
+      cloud:{words:Cloud.words(this.cloudRows(),this.hidden)}};
   },
   draw(){
-    if(!this.st||!$('#hprev'))return;const s=this.st,S=SLIDES[this.i],sn=this.snap(),nx=this.nextIndex();
-    this.prev.show(this.i,sn);$('#hmini').classList.toggle('none',nx==null);
-    if(nx!=null&&this.mi!==nx){this.mi=nx;this.mini.show(nx,{...sn,act:null,res:[],truth:[],cloud:{words:[]}})}
-    setText($('#hcode'),this.code);setText($('#hcount'),s.participant_count+' katılımcı');setText($('#hpos'),S.backup?'Yedek slayt':`${this.i+1} / ${MAIN}`);setText($('#hnx'),nx!=null?(S.backup?'Dönüş: ':'Sırada: ')+SLIDES[nx].title:'Ana akışın sonu');
-    const n=$('#hnext');n.textContent=s.phase==='lobby'?'Sunumu başlat':S.backup?'Ana akışa dön':'İleri →';n.disabled=s.phase==='ended'||(nx==null&&s.phase!=='lobby');$('#hback').disabled=s.phase!=='presenting'||this.i===0;
-    if(this.nk!==this.i){this.nk=this.i;const N=S.notes;$('#hnotes').replaceChildren(...[el('h2',{text:S.title}),el('p',{class:'nt',text:S.backup?'Yedek, süre planına dahil değil':`${clock(S.sec)} · plana göre bitiş ${clock(planEnd(this.i))}`}),el('ul',{},N.cues.map(c=>el('li',{text:c}))),N.ask?el('p',{class:'ask',text:N.ask}):null,N.next?el('p',{class:'nxt',text:'Geçiş: '+N.next}):null].filter(Boolean))}
-    this.controls(S,s);this.moderate(S);this.push(sn);if(this.pn)this.people();
+    if(!this.st||!$('#hbar'))return;const S=SLIDES[this.i],p=this.plan();this.stage.show(this.i,this.snap());
+    setText($('#hnext'),p.t);$('#hnext').disabled=!p.f;$('#hback').disabled=this.st.phase!=='presenting'||this.i===0;
+    setText($('#hpos'),S.backup?'Yedek':`${this.i+1} / ${MAIN}`);$('#hask').hidden=!S.polls&&S.kind!=='cloud';const h=$('#hhid');h.hidden=!this.hidden.size||!['cloud','final'].includes(S.kind);h.textContent=`Gizlenenler (${this.hidden.size})`;
   },
-  push(sn=this.snap()){for(const w of [...this.wins]){if(w.closed){this.wins.delete(w);continue}try{w.postMessage({yzt:'snap',snap:sn},ORG)}catch{this.wins.delete(w)}}},
   pollsOf(S){return S.polls||(S.kind==='cloud'?[{q:S.title,k:'w',main:1}]:[])},
-  last(p){const r=this.rows.filter(x=>x.slide_index===this.i&&x.prompt===p.q),id=r.at(-1)?.activity_id;return id?{id,n:r.filter(x=>x.activity_id===id).length}:null},
-  controls(S,s){
-    const h=$('#hact'),a=S.kind&&S.kind!=='final'?s.activity:null,polls=this.pollsOf(S);
-    const k=JSON.stringify([this.i,s.phase,a?.id,a?.status,polls.map(p=>this.last(p)),a?.kind==='poll'&&s.results,this.armed]);
-    if(h.dataset.k===k){setText($('[data-rc]',h),a?`${a.response_count} / ${s.participant_count} cevap`:'');return}h.dataset.k=k;
-    if(s.phase!=='presenting')return h.replaceChildren(el('p',{class:'hintbox',text:s.phase==='lobby'?'Katılımcılar QR kodunu okutuyor. Hazır olduğunda sunumu başlat.':'Oturum bitti. Oturum menüsünden CSV indirebilir ve odayı silebilirsin.'}));
-    if(!polls.length)return h.replaceChildren();
-    const dur=store.get('sure',20),sel=el('select',{id:'dur',onchange:e=>store.set('sure',+e.target.value)},[[20,'20 sn'],[30,'30 sn'],[40,'40 sn'],[60,'60 sn'],[90,'90 sn'],[0,'Süresiz']].map(([v,t])=>el('option',{value:v,selected:v===dur,text:t})));
-    const open=a?.status==='open',names={idle:'Açılmadı',open:'Açık',closed:'Kapandı, sonuç gizli',revealed:'Açıklandı'};
-    const rows=polls.map(p=>{
-      const cur=a?.prompt===p.q,l=this.last(p),st=cur?a.status:l?(this.shown.includes(l.id)?'revealed':'closed'):'idle';
-      return el('div',{class:'prow '+(cur?'cur ':'')+st},
-        el('div',{class:'pi'},el('b',{text:p.q}),el('small',{text:(p.main?'':'Yedek soru. ')+(p.truth?'Açıklanınca üreticiler de görünür. ':'')+names[st]+(!cur&&l?`, ${l.n} cevap`:'')}),cur?el('small',{'data-rc':'',text:`${a.response_count} / ${s.participant_count} cevap`}):null),
-        cur&&open?el('button',{class:'btn',onclick:()=>this.act('close',{activity_id:a.id}),text:'Kapat'}):cur&&st==='closed'?el('button',{class:'btn red',onclick:()=>this.act('reveal',{activity_id:a.id}),text:S.kind==='cloud'?'Telefonlara da aç':'Sonucu açıkla'}):null,
-        !open?el('button',{class:'btn '+(st==='idle'?'':'ghost'),onclick:()=>this.open(S,p,st!=='idle'),text:st==='idle'?'Aç':this.armed===p.k?'Emin misin? Baştan açılır':'Yeniden aç'}):null)});
-    const priv=a?.kind==='poll'&&s.results?el('div',{class:'priv'},el('small',{text:a.status==='revealed'?'Sonuç':'Yalnızca sen görüyorsun'}),S.opts.map((o,i)=>{const t=sumv(s.results),c=cnt(s.results,o),b=el('div',{class:'pv'},el('b',{text:o}),el('i'),el('span',{text:`%${shares(S.opts,s.results)[o]} (${c})`}));b.style.setProperty('--v',t?c/t:0);b.style.setProperty('--c',COLORS[i]);return b})):null;
-    h.replaceChildren(...[el('div',{class:'ahead'},el('h2',{text:S.kind==='cloud'?'Kelime bulutu':'Oylama'}),el('label',{for:'dur',text:'Süre'}),sel),...rows,priv].filter(Boolean));
+  isOpen(a){return a?.status==='open'&&!(a.closes_at&&Date.parse(a.closes_at)<=srvNow())},
+  /* Tek tuşlu akış: sıradaki anlamlı adım. Soruyu aç → kapat → sonucu göster → sonraki soru → sonraki slayt. */
+  plan(){
+    const s=this.st,S=SLIDES[this.i],a=s.activity;
+    if(s.phase==='ended')return{t:'Oturum bitti'};if(s.phase==='lobby')return{t:'Sunumu başlat →',f:()=>this.act('start')};
+    if(S.kind&&S.kind!=='final'){
+      if(this.isOpen(a))return{t:S.kind==='cloud'?'Kelimeleri kapat →':'Oylamayı kapat →',f:()=>Date.now()-(this.openAt||0)<1500?null:this.act('close',{activity_id:a.id})};
+      if(a?.kind==='poll'&&a.status!=='revealed')return{t:'Sonucu göster →',f:()=>this.act('reveal',{activity_id:a.id})};
+      const p=this.pollsOf(S).find(p=>p.main&&!this.asked.includes(this.i+p.q));if(p)return{t:S.kind==='cloud'?'Kelimeleri topla →':`Soruyu aç: ${p.q} →`,f:()=>this.open(p)};
+    }
+    const n=S.backup?this.ret??MAIN-1:this.i+1;return S.backup||n<MAIN?{t:S.backup?'Ana akışa dön →':'Sonraki slayt →',f:()=>this.goto(n)}:{t:'Sunumun sonu'};
   },
-  open(S,p,again){
-    if(again&&this.armed!==p.k){this.armed=p.k;this.draw();setTimeout(()=>{this.armed=null;this.draw()},4000);return}
-    this.armed=null;const cloud=S.kind==='cloud',d=store.get('sure',20);
-    return this.act('open',{kind:cloud?'word_cloud':'poll',prompt:p.q,options:cloud?[]:S.opts,...(d?{duration_seconds:cloud?Math.max(d,60):d}:{})});
-  },
-  moderate(S){
-    const h=$('#hmod');if(S.kind!=='cloud'&&S.kind!=='final'){if(h.dataset.k){h.replaceChildren();h.dataset.k=''}return}
-    const all=Cloud.words(this.cloudRows()),k=JSON.stringify([all,[...this.hidden],this.mirror]);if(h.dataset.k===k)return;h.dataset.k=k;
-    h.replaceChildren(el('label',{class:'sw'},el('input',{type:'checkbox',checked:this.mirror,onchange:e=>{this.mirror=e.target.checked;this.keep();this.draw()}}),'Bulutu projektöre canlı yansıt'),
-      all.length?el('ul',{class:'mod'},all.map(({w,names})=>{const off=this.hidden.has(w);return el('li',{class:off?'off':''},el('span',{},el('b',{text:trTitle(w)}),el('small',{text:names.join(', ')})),el('button',{class:'lnk',onclick:()=>{off?this.hidden.delete(w):this.hidden.add(w);this.keep();this.draw()},text:off?'Göster':'Gizle'}))})):el('p',{class:'hintbox',text:'Henüz kelime gelmedi.'}));
-  },
-  async act(a,p={}){
-    if(this.busy)return false;this.busy=true;document.body.classList.add('busy');
-    try{const d=await this.link.rpc(a,p);if(d?.server_time)this.link.accept(d);return d}
-    catch(e){toast(trErr(e),true);if(!isGone(e))this.link.poke(true);return false}
-    finally{this.busy=false;document.body.classList.remove('busy')}
-  },
-  nextIndex(){if(SLIDES[this.i].backup)return this.ret??MAIN-1;return this.i+1<MAIN?this.i+1:null},
-  async move(d){
-    const s=this.st;if(!s||s.phase==='ended')return;
-    if(s.phase==='lobby'){if(d>0)await this.act('start');return}
-    const t=d>0||SLIDES[this.i].backup?this.nextIndex():this.i-1;if(t==null||t<0)return;return this.goto(t);
-  },
+  async next(){if(this.st&&!this.busy)await this.plan().f?.()},
+  async back(){if(!this.st||this.st.phase!=='presenting'||this.busy)return;const t=SLIDES[this.i].backup?this.ret??0:this.i-1;if(t>=0)await this.goto(t)},
+  open(p){const S=SLIDES[this.i],cloud=S.kind==='cloud',d=store.get('sure',20);this.openAt=Date.now();
+    return this.act('open',{kind:cloud?'word_cloud':'poll',prompt:p.q,options:cloud?[]:S.opts,...(d?{duration_seconds:cloud?Math.max(d,90):d}:{})})},
   async goto(t){
     const a=this.st?.activity;if(this.st?.phase!=='presenting')return toast('Önce sunumu başlat.');if(t===this.i)return;
-    if(a?.status==='open'&&!(a.closes_at&&Date.parse(a.closes_at)<=srvNow())){
-      if(this.skip!==a.id){this.skip=a.id;setTimeout(()=>this.skip=null,4000);return toast('Etkinlik hâlâ açık. Kapatıp ilerlemek için bir kez daha bas.')}
-      if(!await this.act('close',{activity_id:a.id}))return}
+    if(this.isOpen(a)&&!await this.act('close',{activity_id:a.id}))return;
     if(SLIDES[t].backup&&!SLIDES[this.i].backup){this.ret=this.i;this.keep()}
     return this.act('slide',{slide_index:t});
   },
-  openStage(){const w=window.open(location.pathname+'?mode=projektor','yzt-projektor','popup,width=1280,height=720');if(!w)return toast('Tarayıcı pencereyi engelledi. Açılır pencerelere izin ver.',true);this.wins.add(w)},
-  people(){const u=$('#plist');if(!u)return;const p=this.st.participants||[],k=JSON.stringify(p);setText($('#pcount'),p.length+' katılımcı');if(u.dataset.k===k)return;u.dataset.k=k;u.replaceChildren(...p.map(x=>el('li',{text:x.name})))},
+  async act(a,p={}){
+    if(this.busy)return false;this.busy=true;
+    try{const d=await this.link.rpc(a,p);if(d?.server_time)this.link.accept(d);return d}
+    catch(e){toast(trErr(e),true);if(!isGone(e))this.link.poke(true);return false}
+    finally{this.busy=false}
+  },
   panel(t){
-    $('dialog')?.remove();const d=el('dialog',{class:'panel p-'+t}),head=h=>el('div',{class:'ph'},el('h2',{text:h}),el('button',{class:'btn ghost',onclick:()=>d.close(),text:'Kapat'}));
-    d.addEventListener('close',()=>{d.remove();this.pn=false});
+    $('dialog')?.remove();const d=el('dialog',{class:'panel p-'+t}),head=h=>el('div',{class:'ph'},el('h2',{text:h}),el('button',{class:'btn ghost',onclick:()=>d.close(),text:'Kapat'})),row=(p,b)=>el('div',{class:'erow'},el('p',{text:p}),b);
+    d.addEventListener('close',()=>d.remove());
     if(t==='qr'){
-      const u=joinURL(this.code),q=el('div',{class:'qr'});q.innerHTML=qrSVG(u);
-      d.append(head('Katılım'));if(!isPublic())d.append(el('p',{class:'warnbox',text:'Bu adres herkese açık HTTPS değil. Telefonlar bu QR ile bağlanamaz.'}));
-      d.append(el('div',{class:'two'},el('div',{},q,el('p',{class:'bigcode',text:this.code}),el('button',{class:'btn ghost',onclick:()=>navigator.clipboard.writeText(u).then(()=>toast('Bağlantı kopyalandı.'),()=>toast(u)),text:'Bağlantıyı kopyala'})),el('div',{},el('h3',{id:'pcount'}),el('ul',{id:'plist',class:'plist'}))));this.pn=true;
+      const q=el('div',{class:'qr'}),u=joinURL(this.code);q.innerHTML=qrSVG(u);d.append(head('Telefonunla katıl'));if(!isPublic())d.append(el('p',{class:'warnbox',text:'Bu adres herkese açık HTTPS değil. Telefonlar bu QR ile bağlanamaz.'}));
+      d.append(q,el('p',{class:'bigcode',text:this.code}));
+    }else if(t==='ask'){
+      const S=SLIDES[this.i],sel=el('select',{id:'dur',onchange:e=>store.set('sure',+e.target.value)},[[20,'20 sn'],[30,'30 sn'],[40,'40 sn'],[60,'60 sn'],[90,'90 sn'],[0,'Süresiz']].map(([v,x])=>el('option',{value:v,selected:v===store.get('sure',20),text:x})));
+      d.append(head('Sorular'),el('div',{class:'erow'},el('label',{for:'dur',text:'Süre'}),sel));
+      for(const p of this.pollsOf(S)){const on=this.asked.includes(this.i+p.q);d.append(row(p.q,el('button',{class:'btn'+(on?' ghost':''),onclick:async()=>{d.close();if(this.isOpen(this.st.activity))await this.act('close',{activity_id:this.st.activity.id});this.open(p)},text:on?'Baştan aç':'Aç'})))}
+    }else if(t==='hid'){d.append(head('Gizlenen kelimeler'));for(const w of this.hidden)d.append(row(trTitle(w),el('button',{class:'btn ghost',onclick:e=>{this.hidden.delete(w);this.keep();this.draw();e.target.closest('.erow').remove();if(!this.hidden.size)d.close()},text:'Geri getir'})));
     }else if(t==='all'){
       d.append(head('Slaytlar'),el('div',{class:'thumbs'},SLIDES.map((S,i)=>{const b=el('div',{class:'tb'}),c=el('button',{class:'th'+(i===this.i?' cur':''),onclick:()=>{d.close();this.goto(i)}},b,el('span',{text:(S.backup?'Yedek':i+1)+' · '+S.title}));c._b=b;c._i=i;return c})));
     }else{
-      const ended=this.st?.phase==='ended',row=(p,b)=>el('div',{class:'erow'},el('p',{text:p}),b);
-      const e=el('button',{class:'btn red',disabled:ended,onclick:async()=>{if(await this.act('end')){d.close();this.panel('end')}},text:ended?'Oturum bitti':'Oturumu bitir'});
+      const ended=this.st?.phase==='ended',e=el('button',{class:'btn red',disabled:ended,onclick:async()=>{if(await this.act('end')){d.close();this.panel('end')}},text:ended?'Oturum bitti':'Oturumu bitir'});
       const rm=el('button',{class:'btn red',text:'Odayı ve verileri sil',onclick:async()=>{if(!rm._a){rm._a=1;rm.textContent='Geri alınamaz. Silmek için tekrar bas';return}if(await this.act('delete')){d.close();this.leave();this.lobby('Oda ve tüm cevaplar silindi.')}}});
       d.append(head('Oturum'),row('İsimler ve cevaplar dahil bütün kayıtları indirir.',el('button',{class:'btn',onclick:()=>this.csv(),text:'CSV indir'})),row('Katılımı kapatır, yeni cevap alınmaz. Sonuçlar silinmez.',e),row('Veriler kendiliğinden silinmez. Önce CSV dosyasını indir, sonra odayı sil.',rm));
     }
-    document.body.append(d);d.showModal();if(t==='qr')this.people();
+    document.body.append(d);d.showModal();
     if(t==='all')$$('.th',d).forEach(c=>new Stage(c._b).show(c._i,{mode:'stage',phase:'presenting',count:0,res:[],truth:[],cloud:{words:[]}}));
   },
   async csv(){
@@ -372,36 +341,14 @@ const Host={
     const u=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'})),a=el('a',{href:u,download:`sinif-sonuclari-${this.code}.csv`});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);this.csvText=t;
   },
   key(k){
-    if(!this.st||$('dialog[open]'))return;
-    if(['ArrowRight','PageDown',' '].includes(k))this.move(1);else if(['ArrowLeft','PageUp'].includes(k))this.move(-1);
-    else if(/^o$/i.test(k))this.step();else if(/^p$/i.test(k))this.openStage();else if(/^s$/i.test(k))this.panel('all');
-  },
-  /* "O" tuşu: sıradaki etkinlik adımı (aç → kapat → açıkla → sıradaki soruyu aç) */
-  step(){
-    const S=SLIDES[this.i],a=this.st.activity;if(!S.kind||S.kind==='final'||this.st.phase!=='presenting')return;
-    if(a?.status==='open')return this.act('close',{activity_id:a.id});if(a?.status==='closed')return this.act('reveal',{activity_id:a.id});
-    const n=this.pollsOf(S).find(p=>p.main&&!this.last(p)&&a?.prompt!==p.q);if(n)this.open(S,n);
+    if(/^q$/i.test(k)&&$('dialog.p-qr'))return $('dialog.p-qr').close();if(!this.st||$('dialog[open]'))return;
+    if(['ArrowRight','PageDown',' '].includes(k))this.next();else if(['ArrowLeft','PageUp'].includes(k))this.back();
+    else if(/^f$/i.test(k))fullscreen();else if(/^q$/i.test(k))this.panel('qr');else if(/^s$/i.test(k))this.panel('all');
   }
 };
-addEventListener('message',e=>{
-  if(!sameOrigin(e)||!Host.link||!e.data?.yzt)return;
-  if(e.data.yzt==='hello'&&e.source?.opener===window){Host.wins.add(e.source);if(Host.st)Host.push()}
-  else if(e.data.yzt==='key'&&Host.wins.has(e.source))Host.key(String(e.data.k));
-});
 
-/* ───────── Projektör ───────── */
-const fullscreen=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})};
-const Proj={init(){
-  page('proj',el('div',{id:'st'}),el('div',{id:'pmsg',text:'Bu pencereyi sunucu ekranındaki “Projektörü aç” düğmesiyle aç.'}),el('button',{id:'fs',class:'btn',onclick:fullscreen,text:'Tam ekran (F)'}));
-  const st=new Stage($('#st'),{live:true}),op=window.opener;
-  addEventListener('message',e=>{
-    if(!sameOrigin(e)||e.source!==op||!e.data?.yzt)return;
-    if(e.data.yzt==='bye'){$('#pmsg').hidden=false;setText($('#pmsg'),'Oturum kapandı.')}
-    if(e.data.yzt==='snap'){const s=e.data.snap;srvOffset=s.offset;$('#pmsg').hidden=true;st.show(s.i,s)}});
-  const hi=()=>{try{op?.postMessage({yzt:'hello'},ORG)}catch{}};hi();setInterval(hi,2000);
-  let t;addEventListener('mousemove',()=>{document.body.classList.add('mv');clearTimeout(t);t=setTimeout(()=>document.body.classList.remove('mv'),1800)});
-  document.addEventListener('keydown',e=>{if(/^f$/i.test(e.key))return fullscreen();if(/^(Arrow(Left|Right)|Page(Up|Down)| |o)$/i.test(e.key)){e.preventDefault();op?.postMessage({yzt:'key',k:e.key},ORG)}});
-}};
+/* Konuşma notları: sunucunun kendi telefonu için, bağlantısız çalışır. */
+function notes(){let t=0,n=0;page('notlar',el('main',{},el('h1',{text:'Konuşma notları'}),el('p',{class:'hint',text:'Bu sayfayı kendi telefonunda aç. Sınıf ekranında görünmez.'}),SLIDES.map(S=>{const N=S.notes,a=t;t+=S.sec||0;return el('section',{},el('h2',{text:(S.backup?'Yedek':++n)+'. '+S.title}),S.backup?null:el('p',{class:'nt',text:`${clock(a)}–${clock(t)}`}),el('ul',{},N.cues.map(c=>el('li',{text:c}))),N.ask?el('p',{class:'ask',text:N.ask}):null,N.next?el('p',{class:'nxt',text:'Geçiş: '+N.next}):null)})))}
 
 /* ───────── Bağlantısız izleme ve demo ───────── */
 const DEMO=[['özgünlük','Deniz'],['hayal gücü','Ece'],['merak','Ali'],['Özgünlük','Su'],['cesaret','Mert'],['oyun','İpek'],['hayal gücü','Can'],['özgünlük','Ada'],['ışık','Işıl'],['sezgi','Ömer'],['bağlantı kurmak','Yağmur'],['merak','Ege'],['kural bozmak','Naz'],['özgünlük','Arda'],['deneyim','Selin'],['özgünlük','Bora'],['duygu','Ela'],['özgünlük','Kerem'],['hayal gücü','Defne'],['özgünlük','Lara'],['hata','Emir'],['özgünlük','Duru']].map(([value,participant])=>({value,participant}));
@@ -434,7 +381,7 @@ const Off={i:0,
 /* ───────── Başlangıç ───────── */
 (function(){
   const q=new URLSearchParams(location.search),room=(q.get('room')||'').trim().toUpperCase(),m=q.get('mode');
-  if(room)Aud.init(room);else if(m==='sunucu')Host.init();else if(m==='projektor')Proj.init();else if(m==='izle')Off.init(false);else if(m==='demo')Off.init(true);else landing();
+  if(room)Aud.init(room);else if(m==='sunucu')Host.init();else if(m==='notlar')notes();else if(m==='izle')Off.init(false);else if(m==='demo')Off.init(true);else landing();
   if(m==='sunucu')document.addEventListener('keydown',e=>{
     if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey||(e.key===' '&&e.target.tagName==='BUTTON'))return;
     if(/^(Arrow(Left|Right)|Page(Up|Down)| )$/.test(e.key))e.preventDefault();Host.key(e.key)});

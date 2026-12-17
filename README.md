@@ -6,7 +6,8 @@ Yıldız Teknik Üniversitesi, Sanat ve Tasarım Fakültesi, İletişim Tasarım
 
 | Ekran | Adres |
 |---|---|
-| Sunucu | `?mode=sunucu` |
+| Sunucu (paylaşılan ekran) | `?mode=sunucu` |
+| Konuşma notları | `?mode=notlar` |
 | Katılımcı | `?room=KOD` (QR buraya götürür) |
 | Bağlantısız izleme | `?mode=izle` |
 | Örnek veriyle demo | `?mode=demo` |
@@ -19,18 +20,21 @@ Yıldız Teknik Üniversitesi, Sanat ve Tasarım Fakültesi, İletişim Tasarım
 
 ## Ders günü
 
-1. `?mode=sunucu` adresinde giriş yap, **Yeni oda oluştur**.
-2. **Projektörü aç**, açılan pencereyi projeksiyona taşı, **F** ile tam ekran yap. İki pencere aynı bilgisayarda ve açık kalmalı.
-3. Öğrenciler QR kodunu okutsun, sonra **Sunumu başlat**.
-4. Ders bitince **Oturum → CSV indir**, sonra **Odayı ve verileri sil**.
+1. `?mode=sunucu` adresinde giriş yap. Şifreyi yazarken ekranını henüz paylaşma.
+2. **Yeni oda oluştur**: QR kodlu açılış slaytı gelir. Şimdi ekranını paylaş ya da projeksiyona ver, **F** ile tam ekran yap.
+3. Öğrenciler katılınca **→** ile başla. Geri kalan her şey aynı tuşla ilerler.
+4. Notlarını kendi telefonunda `?mode=notlar` adresinden oku.
+5. Ders bitince fareyi oynat: **Oturum → CSV indir**, sonra **Odayı ve verileri sil**.
 
 | Tuş | İş |
 |---|---|
-| ← → | Slayt |
-| O | Etkinlik: aç → kapat → açıkla → sıradaki soru |
-| P | Projektör penceresi |
+| → | Sıradaki adım: soruyu aç → kapat → sonucu göster → sonraki slayt |
+| ← | Önceki slayt |
+| Q | QR kodunu göster/kapat (geç gelenler için) |
 | S | Slayt listesi |
-| F | Projektörde tam ekran |
+| F | Tam ekran |
+
+Fareyi oynatınca altta ince bir kontrol çubuğu çıkar, durunca kaybolur. Bulutta bir kelimeye tıklarsan ekrandan kalkar.
 
 ## Bilmen gerekenler
 

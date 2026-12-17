@@ -17,7 +17,7 @@ const SLIDES=[
  m:{t:'Yapay Zekâ ve Tasarım',p:'Bir tasarımı kimin ürettiğini bilmek, ona bakışımızı değiştirir mi?'},
  notes:{cues:['Herkes QR kodunu okutsun. Her katılımcı ızgarada bir kareyi renklendirir.','Izgara Vera Molnár’ın yönteminden esinle bu sunum için kodlandı: solda düzen, sağda bozulma.','Soruyu yüksek sesle sor, cevap alma. Cevabı deney verecek.'],ask:'Bir tasarımı kimin ürettiğini bilmek, ona bakışımızı değiştirir mi?',next:'Teoriden önce gözünüze güvenelim.'}},
 
-pair(1,{sec:65,notes:{cues:['Önce estetik sorusunu aç (O tuşu). 25 saniye yeter. Kapat ve açıkla.','O tuşuna yeniden bas: “Hangisini insan tasarladı?” açılır.','Üretici bilgisi yalnızca bu ikinci soru açıklanınca görünür.'],ask:'Kararını neye bakarak verdin?',next:'Bir de bir nesneye bakalım.'}}),
+pair(1,{sec:65,notes:{cues:['→ tuşu sırayla soruyu açar, kapatır, sonucu gösterir. Önce estetik sorusu gelir.','Sonuçtan sonra → yeniden: “Hangisini insan tasarladı?” açılır.','Üretici bilgisi yalnızca bu ikinci soru açıklanınca görünür.'],ask:'Kararını neye bakarak verdin?',next:'Bir de bir nesneye bakalım.'}}),
 pair(2,{sec:65,notes:{cues:['Aynı sıra: estetik, sonra insan mı.','İnsan işi olan 1879 tarihli. Yapay zekâ ise daha “normal” bir çaydanlık üretti.','Aynı tarif verildi, model çapraz kulpu yapamadı.'],ask:'Tuhaf olan mı insana ait göründü, düzgün olan mı?',next:'Şimdi hızlanıyoruz, tek soru.'}}),
 pair(3,{sec:35,fast:1,notes:{cues:['Burada yalnızca “Hangisini insan tasarladı?” sorulur.','Barbier’in köşedeki G.B. imzasını sonuçtan sonra göster.'],next:'Sonuncusu.'}}),
 pair(4,{sec:35,fast:1,notes:{cues:['Tek soru: insan mı?','İnsan işi olan 1976 tarihli bir NASA çizimi.'],ask:'Dört turda ipuçların işe yaradı mı?',next:'Şimdi asıl soruya gelelim.'}}),
@@ -53,7 +53,7 @@ pair(4,{sec:35,fast:1,notes:{cues:['Tek soru: insan mı?','İnsan işi olan 1976
 {id:'bulut',title:'Yaratıcılığı tek bir kelimeyle nasıl tanımlarsınız?',kind:'cloud',color:'#FFC700',sec:160,bare:true,after:'Yapay zekâ bu özelliklerden hangilerine gerçekten sahip?',
  html:()=>`<header class="cq"><h1 data-q></h1><p data-cmeta></p></header><div data-cloud></div><p class="off-note">Canlı cevaplar için bağlantı gerekir.</p>`,
  m:{t:'Yaratıcılığı tek bir kelimeyle nasıl tanımlarsınız?',p:'Kelimeni düşün.'},
- notes:{cues:['Etkinliği aç, 60–90 saniye bekle. Kelimeler isimlerle birlikte düşer.','Uygunsuz kelimeyi sağdaki listeden gizle.','Kapatınca soru değişir. Buluttan iki kelime seç ve sahibine sor.','Zaman kalırsa “deneyim” ve “niyet” gibi kelimeleri ayır.'],ask:'Yapay zekâ bu özelliklerden hangilerine gerçekten sahip?',next:'Margaret Boden yaratıcılığı üçe ayırıyor.'}},
+ notes:{cues:['→ ile kelimeleri topla, 60–90 saniye bekle. Kelimeler isimlerle birlikte düşer.','Uygunsuz kelimeye tıkla, ekrandan kalkar. Fareyi oynatınca çıkan “Gizlenenler” ile geri gelir.','Kapatınca soru değişir. Buluttan iki kelime seç ve sahibine sor.','Zaman kalırsa “deneyim” ve “niyet” gibi kelimeleri ayır.'],ask:'Yapay zekâ bu özelliklerden hangilerine gerçekten sahip?',next:'Margaret Boden yaratıcılığı üçe ayırıyor.'}},
 
 {id:'boden',title:'Yaratıcılığın üç yolu',color:'#FFC700',sec:50,
  html:()=>`<h1>Yaratıcılığın üç yolu</h1><div class="bd">
