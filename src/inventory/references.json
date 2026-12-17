@@ -1,0 +1,731 @@
+{
+  "meta": {
+    "project": "Yapay Zekâ ve Tasarım (YTÜ İletişim Tasarımı)",
+    "prepared": "2026-12-17",
+    "note_tr": "Her kayıt, belirtilen tarihte gerçek bir sayfadan (yayıncı, DOI/Crossref, müze, resmî kurum) kontrol edildi. 'confidence' alanı kanıtın gücünü gösterir. Erişilemeyen kaynaklar ilgili girdinin 'correction' alanında açıkça belirtilmiştir."
+  },
+  "refs": [
+    {
+      "key": "boden1998",
+      "apa7": "Boden, M. A. (1998). Creativity and artificial intelligence. Artificial Intelligence, 103(1–2), 347–356. https://doi.org/10.1016/S0004-3702(98)00055-1",
+      "url": "https://doi.org/10.1016/S0004-3702(98)00055-1",
+      "verified_at": "2026-12-17",
+      "topic": "Yaratıcılık türleri (Crossref ile künye doğrulandı; IJCAI-97 özetiyle üçlü ayrım teyit edildi)"
+    },
+    {
+      "key": "boden1997_ijcai",
+      "apa7": "Boden, M. A. (1997). Creativity and artificial intelligence. In Proceedings of the Fifteenth International Joint Conference on Artificial Intelligence (IJCAI-97) (pp. 1563–1565). IJCAI Organization.",
+      "url": "https://ijcai.org/proceedings/1997/229",
+      "verified_at": "2026-12-17",
+      "topic": "Boden'in davetli konuşma özeti: yeni fikirler üç yolla üretilir (tanıdık fikirlerin yeni birleşimleri, kavramsal alanları keşfetme, dönüştürme)"
+    },
+    {
+      "key": "boden2004",
+      "apa7": "Boden, M. A. (2004). The creative mind: Myths and mechanisms (2nd ed.). Routledge. https://doi.org/10.4324/9780203508527",
+      "url": "https://doi.org/10.4324/9780203508527",
+      "verified_at": "2026-12-17",
+      "topic": "Yaratıcılık kuramı (Crossref: Routledge, 24 Şubat 2004). Kitabın metnini açıp sayfa doğrulayamadım; sayfa numarası vermeyin."
+    },
+    {
+      "key": "boden_edmonds2009",
+      "apa7": "Boden, M. A., & Edmonds, E. A. (2009). What is generative art? Digital Creativity, 20(1–2), 21–46. https://doi.org/10.1080/14626260902867915",
+      "url": "https://doi.org/10.1080/14626260902867915",
+      "verified_at": "2026-12-17",
+      "topic": "Üretken sanat kategorileri (Crossref)"
+    },
+    {
+      "key": "manovich2018",
+      "apa7": "Manovich, L. (2018). AI aesthetics. Strelka Press.",
+      "url": "https://manovich.net/index.php/projects/ai-aesthetics",
+      "verified_at": "2026-12-17",
+      "topic": "Yapay zekâ estetiği. Yayın yılı: yazarın PDF'i Aralık 2018 e-kitap, yazarın proje sayfası 2019 (Moskova) gösteriyor; APA için 2018 kullanıldı."
+    },
+    {
+      "key": "maeda1999",
+      "apa7": "Maeda, J. (1999). Design by numbers. MIT Press.",
+      "url": "https://openlibrary.org/books/OL375691M/Design_by_numbers",
+      "verified_at": "2026-12-17",
+      "topic": "Hesaplamalı tasarım (Open Library kaydı: MIT Press, 1999). 'How to Speak Machine' (2019) alt başlığını doğrulayamadığım için eklenmedi."
+    },
+    {
+      "key": "benjamin2008",
+      "apa7": "Benjamin, W. (2008). The work of art in the age of its technological reproducibility, and other writings on media (M. W. Jennings, B. Doherty, & T. Y. Levin, Eds.; E. Jephcott, R. Livingstone, H. Eiland, & Others, Trans.). Belknap Press of Harvard University Press.",
+      "url": "https://german.princeton.edu/node/251",
+      "verified_at": "2026-12-17",
+      "topic": "Benjamin'in sanat eseri denemesi: bu ciltte 'ikinci versiyon' ana metindir (özgün yazım 1935–36). Sayfa aralığını (muhtemelen 19–55) doğrulayamadım; alıntı yapacaksanız basılı kitaptan bakın. Yaygın eski Türkçe/İngilizce baskı: 'Illuminations' (Schocken, 1969)."
+    },
+    {
+      "key": "hayles1999",
+      "apa7": "Hayles, N. K. (1999). How we became posthuman: Virtual bodies in cybernetics, literature, and informatics. University of Chicago Press. https://doi.org/10.7208/chicago/9780226321394.001.0001",
+      "url": "https://doi.org/10.7208/chicago/9780226321394.001.0001",
+      "verified_at": "2026-12-17",
+      "topic": "Postinsan (Crossref + Open Library)"
+    },
+    {
+      "key": "norman2013",
+      "apa7": "Norman, D. A. (2013). The design of everyday things (Rev. and expanded ed.). Basic Books.",
+      "url": "https://openlibrary.org/books/OL50499571M/The_Design_of_Everyday_Things",
+      "verified_at": "2026-12-17",
+      "topic": "Gündelik nesnelerin tasarımı (Open Library: Basic Books, 2013, Revised and Expanded Edition)"
+    },
+    {
+      "key": "simon1996",
+      "apa7": "Simon, H. A. (1996). The sciences of the artificial (3rd ed.). MIT Press.",
+      "url": "https://openlibrary.org/books/OL975566M/The_sciences_of_the_artificial",
+      "verified_at": "2026-12-17",
+      "topic": "Tasarımın tanımı (3. baskıda s. 111; sayfa numarası ikincil kaynaklardan, kitabın kendisinden doğrulanmadı)"
+    },
+    {
+      "key": "goodfellow2014",
+      "apa7": "Goodfellow, I. J., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., Courville, A., & Bengio, Y. (2014). Generative adversarial nets. In Advances in Neural Information Processing Systems (Vol. 27, pp. 2672–2680). Curran Associates. https://arxiv.org/abs/1406.2661",
+      "url": "https://arxiv.org/abs/1406.2661",
+      "verified_at": "2026-12-17",
+      "topic": "GAN (yazar listesi arXiv meta verisinden; cilt ve sayfa aralığı NeurIPS künyesinden hafızayla yazıldı, bu iki alanı sunum öncesi bir kez daha kontrol edin)"
+    },
+    {
+      "key": "ho2020",
+      "apa7": "Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. In Advances in Neural Information Processing Systems (Vol. 33, pp. 6840–6851). Curran Associates.",
+      "url": "https://proceedings.neurips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html",
+      "verified_at": "2026-12-17",
+      "topic": "DDPM (başlık, yazarlar, NeurIPS 33 / 2020 NeurIPS sayfasından doğrulandı; sayfa aralığı 6840–6851 hafızadan, sayfada görünmüyor)"
+    },
+    {
+      "key": "rombach2022",
+      "apa7": "Rombach, R., Blattmann, A., Lorenz, D., Esser, P., & Ommer, B. (2022). High-resolution image synthesis with latent diffusion models. In 2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (pp. 10674–10685). IEEE. https://doi.org/10.1109/CVPR52688.2022.01042",
+      "url": "https://doi.org/10.1109/CVPR52688.2022.01042",
+      "verified_at": "2026-12-17",
+      "topic": "Latent diffusion / Stable Diffusion'ın dayanağı (Crossref)"
+    },
+    {
+      "key": "sutherland1963",
+      "apa7": "Sutherland, I. E. (1963). Sketchpad: A man-machine graphical communication system. In Proceedings of the May 21–23, 1963, Spring Joint Computer Conference (pp. 329–346). ACM. https://doi.org/10.1145/1461551.1461591",
+      "url": "https://doi.org/10.1145/1461551.1461591",
+      "verified_at": "2026-12-17",
+      "topic": "Sketchpad (Crossref: başlangıç sayfası 329 doğrulandı; bitiş sayfası 346 hafızadan). Dijital baskı: Sutherland, I. E. (2003). Sketchpad (Tech. Rep. UCAM-CL-TR-574). University of Cambridge. https://doi.org/10.48456/tr-574 (Cambridge sayfası doğrulandı)."
+    },
+    {
+      "key": "doshi_hauser2024",
+      "apa7": "Doshi, A. R., & Hauser, O. P. (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. Science Advances, 10(28), Article eadn5290. https://doi.org/10.1126/sciadv.adn5290",
+      "url": "https://doi.org/10.1126/sciadv.adn5290",
+      "verified_at": "2026-12-17",
+      "topic": "Yaratıcılık ve çeşitlilik deneyi (Crossref özeti + PMC11244532 tam metni)"
+    },
+    {
+      "key": "bianchi2023",
+      "apa7": "Bianchi, F., Kalluri, P., Durmus, E., Ladhak, F., Cheng, M., Nozza, D., Hashimoto, T., Jurafsky, D., Zou, J., & Caliskan, A. (2023). Easily accessible text-to-image generation amplifies demographic stereotypes at large scale. In Proceedings of the 2023 ACM Conference on Fairness, Accountability, and Transparency (pp. 1493–1504). ACM. https://doi.org/10.1145/3593013.3594095",
+      "url": "https://doi.org/10.1145/3593013.3594095",
+      "verified_at": "2026-12-17",
+      "topic": "Metinden görsele modellerde stereotipler (Crossref + arXiv 2211.03759 özeti)"
+    },
+    {
+      "key": "luccioni2024",
+      "apa7": "Luccioni, A. S., Jernite, Y., & Strubell, E. (2024). Power hungry processing: Watts driving the cost of AI deployment? In Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency (pp. 85–99). ACM. https://doi.org/10.1145/3630106.3658542",
+      "url": "https://doi.org/10.1145/3630106.3658542",
+      "verified_at": "2026-12-17",
+      "topic": "Çıkarım enerji maliyeti (Crossref; sayılar arXiv:2311.16863v3 tam metninden)"
+    },
+    {
+      "key": "millet2023",
+      "apa7": "Millet, K., Buehler, F., Du, G., & Kokkoris, M. D. (2023). Defending humankind: Anthropocentric bias in the appreciation of AI art. Computers in Human Behavior, 143, Article 107707. https://doi.org/10.1016/j.chb.2023.107707",
+      "url": "https://doi.org/10.1016/j.chb.2023.107707",
+      "verified_at": "2026-12-17",
+      "topic": "Yapay zekâ etiketi önyargısı (Crossref + OpenAlex özeti: dört deney, N = 1.708)"
+    },
+    {
+      "key": "bellaiche2023",
+      "apa7": "Bellaiche, L., Shahi, R., Turpin, M. H., Ragnhildstveit, A., Sprockett, S., Barr, N., Christensen, A., & Seli, P. (2023). Humans versus AI: Whether and why we prefer human-created compared to AI-created artwork. Cognitive Research: Principles and Implications, 8, Article 42. https://doi.org/10.1186/s41235-023-00499-6",
+      "url": "https://doi.org/10.1186/s41235-023-00499-6",
+      "verified_at": "2026-12-17",
+      "topic": "Etiket manipülasyonu deneyi (PMC10319694 tam metni: Çalışma 1 N = 149, Çalışma 2 N = 151)"
+    },
+    {
+      "key": "chamberlain2018",
+      "apa7": "Chamberlain, R., Mullin, C., Scheerlinck, B., & Wagemans, J. (2018). Putting the art in artificial: Aesthetic responses to computer-generated art. Psychology of Aesthetics, Creativity, and the Arts, 12(2), 177–192. https://doi.org/10.1037/aca0000136",
+      "url": "https://doi.org/10.1037/aca0000136",
+      "verified_at": "2026-12-17",
+      "topic": "Öncül çalışma (yalnızca künye Crossref'ten doğrulandı; bulgusunu okumadım, sunumda bulgu olarak kullanmayın)"
+    },
+    {
+      "key": "whitney_cohen2024",
+      "apa7": "Whitney Museum of American Art. (2024). Harold Cohen: AARON [Exhibition]. https://whitney.org/exhibitions/harold-cohen-aaron",
+      "url": "https://whitney.org/exhibitions/harold-cohen-aaron",
+      "verified_at": "2026-12-17",
+      "topic": "AARON: 3 Şubat–19 Mayıs 2024, küratör Christiane Paul (David Lisbon ile); 'late 1960s' tasarım, 'early 1970s' adlandırma; sanat sekmesinde Stanford 1973–75"
+    },
+    {
+      "key": "moma_anadol_press2022",
+      "apa7": "The Museum of Modern Art. (2022, November 1). MoMA announces a special project for the winter season by media artist Refik Anadol [Press release]. http://press.moma.org/wp-content/uploads/2022/11/MoMA_RefikAnadol-Unsupervised_FINAL.pdf",
+      "url": "http://press.moma.org/wp-content/uploads/2022/11/MoMA_RefikAnadol-Unsupervised_FINAL.pdf",
+      "verified_at": "2026-12-17",
+      "topic": "Unsupervised: 19 Kasım 2022–5 Mart 2023 (ilk duyuru), 200+ yıllık MoMA koleksiyonu, 2021 modelinin çevresel girdiyle yenilenmesi"
+    },
+    {
+      "key": "moma_digital2023",
+      "apa7": "The Museum of Modern Art. (2023, October). MoMA announces groundbreaking new digital art acquisitions and programs [Press release]. https://press.moma.org/wp-content/uploads/2023/10/MoMADigitalArtAnnouncements_FINAL-2.pdf",
+      "url": "https://press.moma.org/wp-content/uploads/2023/10/MoMADigitalArtAnnouncements_FINAL-2.pdf",
+      "verified_at": "2026-12-17",
+      "topic": "Unsupervised'ın MoMA koleksiyonuna alınması; 29 Ekim 2023'e kadar uzatılan gösterim"
+    },
+    {
+      "key": "moma_anadol_work",
+      "apa7": "Anadol, R. (2021–2023). Unsupervised — Machine hallucinations — MoMA [Digital artwork]. The Museum of Modern Art, New York. https://www.moma.org/collection/works/442077",
+      "url": "https://www.moma.org/collection/works/442077",
+      "verified_at": "2026-12-17",
+      "topic": "MoMA koleksiyon kaydı (sayfa bu ortamdan 403 verdi; varlığı ve tarihi arama sonucundan, içeriği okunmadı)"
+    },
+    {
+      "key": "anadol_studio_unsupervised",
+      "apa7": "Refik Anadol Studio. (n.d.). Unsupervised — Machine hallucinations — MoMA. https://refikanadol.com/works/unsupervised/",
+      "url": "https://refikanadol.com/works/unsupervised/",
+      "verified_at": "2026-12-17",
+      "topic": "Stüdyonun kendi açıklaması: 138.151 meta veri parçası, StyleGAN2 ADA, 1024 boyutlu gömme, kümeleme (sanatçı stüdyosu birincil kaynak, MoMA değil)"
+    },
+    {
+      "key": "autodesk_starck2019",
+      "apa7": "Autodesk. (2019, April 9). Philippe Starck partners with intelligent generative design to co-create his next masterpiece for Kartell. Autodesk News. https://adsknews.autodesk.com/en/news/starck-intelligent-generative-design/",
+      "url": "https://adsknews.autodesk.com/en/news/starck-intelligent-generative-design/",
+      "verified_at": "2026-12-17",
+      "topic": "A.I. sandalyesi: 9 Nisan 2019 Milano; Starck, Kartell, Autodesk rolleri; enjeksiyon kalıplama kısıtı"
+    },
+    {
+      "key": "kartell_ai",
+      "apa7": "Kartell. (n.d.). IMM 2020, Kartell presents A.I. https://www.kartell.com/us/en/ktus/corporate/news/detail/imm-2020-kartell-presents-ai/wp_3849",
+      "url": "https://www.kartell.com/us/en/ktus/corporate/news/detail/imm-2020-kartell-presents-ai/wp_3849",
+      "verified_at": "2026-12-17",
+      "topic": "Kartell'in resmî açıklaması: Starck + Kartell + Autodesk; %100 geri dönüştürülmüş termoplastik; 'insan ve yapay zekâ birleşimiyle tasarlandı'"
+    },
+    {
+      "key": "nasa_lohn2010",
+      "apa7": "Lohn, J. D., Hornby, G. S., & Linden, D. S. (2010, June 1). Computer-automated evolution of spacecraft X-band antennas. NASA Tech Briefs. NASA Technical Reports Server. https://ntrs.nasa.gov/citations/20100023362",
+      "url": "https://ntrs.nasa.gov/citations/20100023362",
+      "verified_at": "2026-12-17",
+      "topic": "ST5 üç uydu, 22 Mart 2006 fırlatma, iki evrimsel algoritma, uçuş niteliğinde evrimleşmiş anten"
+    },
+    {
+      "key": "nasa_hornby2006",
+      "apa7": "Hornby, G. S., Globus, A., Linden, D. S., & Lohn, J. D. (2006). Automated antenna design with evolutionary algorithms [Conference paper]. AIAA Space 2006, San Jose, CA, United States. NASA Technical Reports Server. https://ntrs.nasa.gov/citations/20060024675",
+      "url": "https://ntrs.nasa.gov/citations/20060024675",
+      "verified_at": "2026-12-17",
+      "topic": "Evrimsel anten tasarımı; monopol tel anten kısıtı"
+    },
+    {
+      "key": "nasa_jpl_st5",
+      "apa7": "NASA Jet Propulsion Laboratory. (n.d.). Evolved antenna. New Millennium Program, Space Technology 5. https://www.jpl.nasa.gov/nmp/st5/TECHNOLOGY/antenna.html",
+      "url": "https://www.jpl.nasa.gov/nmp/st5/TECHNOLOGY/antenna.html",
+      "verified_at": "2026-12-17",
+      "topic": "NASA/JPL ST5 sayfası: 'Darwinci evrim simülasyonu yürüten bilgisayarla tasarlandı' (sayfada fırlatma yılı yok)"
+    },
+    {
+      "key": "nasa_evolved_structures2023",
+      "apa7": "NASA. (2023, February 9). NASA turns to AI to design mission hardware. https://www.nasa.gov/technology/goddard-tech/nasa-turns-to-ai-to-design-mission-hardware/",
+      "url": "https://www.nasa.gov/technology/goddard-tech/nasa-turns-to-ai-to-design-mission-hardware/",
+      "verified_at": "2026-12-17",
+      "topic": "NASA Goddard 'evolved structures' (Ryan McClelland): ticari yapay zekâ yazılımı, insan CAD uzmanı kısıtları belirler"
+    },
+    {
+      "key": "vam_nake_hommage",
+      "apa7": "Nake, F. (1965). Hommage à Paul Klee, 13/9/65 Nr.2 [Screenprint on paper, from a plotter drawing]. Victoria and Albert Museum, London, E.951-2008. https://collections.vam.ac.uk/item/O211685/",
+      "url": "https://collections.vam.ac.uk/item/O211685/hommage-%C3%A0-paul-klee-13965-print-nake-frieder",
+      "verified_at": "2026-12-17",
+      "topic": "V&A kaydı: 49,2 × 49,2 cm, 40'lık baskı, COMPART ER56 yazılımı, SEL ER56, Zuse Graphomat Z64"
+    },
+    {
+      "key": "pompidou_molnar",
+      "apa7": "Centre Pompidou. (n.d.). Vera Molnár, aux sources du code. Centre Pompidou magazine. https://www.centrepompidou.fr/en/pompidou-plus/magazine/article/vera-molnar-aux-sources-du-code",
+      "url": "https://www.centrepompidou.fr/en/pompidou-plus/magazine/article/vera-molnar-aux-sources-du-code",
+      "verified_at": "2026-12-17",
+      "topic": "Molnár: 1959 'machine imaginaire'; 1968 Orsay hesap merkezinde bilgisayar erişimi"
+    },
+    {
+      "key": "vam_molnar_blog",
+      "apa7": "Victoria and Albert Museum. (n.d.). Vera Molnár: Machine imaginaire – the dance of hands and machine thinking. V&A Blog. https://www.vam.ac.uk/blog/museum-life/vera-molnar-machine-imaginaire-the-dance-of-hands-and-machine-thinking",
+      "url": "https://www.vam.ac.uk/blog/museum-life/vera-molnar-machine-imaginaire-the-dance-of-hands-and-machine-thinking",
+      "verified_at": "2026-12-17",
+      "topic": "Molnár: 'machine imaginaire' terimi; en erken tarihli plotter çizimi Interruptions (1969); doğum 1924, ölüm 7 Aralık 2023"
+    },
+    {
+      "key": "hoi_1965",
+      "apa7": "History of Information. (n.d.). The earliest public exhibitions of computer art. https://www.historyofinformation.com/detail.php?id=3466",
+      "url": "https://www.historyofinformation.com/detail.php?id=3466",
+      "verified_at": "2026-12-17",
+      "topic": "1965 sergi tarihleri (ikincil kaynak; birincil müze sayfası değil; Şubat sergisine ilişkin katılımcı bilgisi DAM ile çelişiyor)"
+    },
+    {
+      "key": "dam_nees",
+      "apa7": "Digital Art Museum. (n.d.). Georg Nees — First computer art, 1965. https://dam.org/museum/artists_ui/artists/nees-georg/",
+      "url": "https://dam.org/museum/artists_ui/artists/nees-georg/",
+      "verified_at": "2026-12-17",
+      "topic": "Nees'in Şubat 1965 Stuttgart sergisi ve Kasım 1965 Nake-Nees sergisi"
+    },
+    {
+      "key": "uscopyright2025",
+      "apa7": "U.S. Copyright Office. (2025). Copyright and artificial intelligence, part 2: Copyrightability. https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf",
+      "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf",
+      "verified_at": "2026-12-17",
+      "topic": "ABD Telif Ofisi raporu, Ocak 2025 (tam metin okundu; copyright.gov/ai sayfası yayın tarihini 29 Ocak 2025 olarak veriyor)"
+    },
+    {
+      "key": "thaler_scotus_docket",
+      "apa7": "Supreme Court of the United States. (2026). Thaler v. Perlmutter, No. 25-449 (petition for certiorari denied March 2, 2026). https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/25-449.html",
+      "url": "https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/25-449.html",
+      "verified_at": "2026-12-17",
+      "topic": "Yüksek Mahkeme dosyası: 2 Mart 2026 'Petition DENIED'"
+    },
+    {
+      "key": "thaler_dccir2025",
+      "apa7": "Thaler v. Perlmutter, 130 F.4th 1039 (D.C. Cir. 2025).",
+      "url": "https://www.bakerdonelson.com/supreme-court-denies-certiorari-in-thaler-v-perlmutter-ai-cannot-be-an-author-under-the-copyright-act",
+      "verified_at": "2026-12-17",
+      "topic": "D.C. Circuit kararı (18 Mart 2025). Mahkeme metnine ulaşamadım; künye ve tarih Baker Donelson hukuk bürosu özetinden (ikincil)."
+    },
+    {
+      "key": "fsek5846",
+      "apa7": "Fikir ve Sanat Eserleri Kanunu, Kanun No. 5846, Kabul Tarihi 5 Aralık 1951, Resmî Gazete 13 Aralık 1951, Sayı 7981. https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5846&MevzuatTur=1&MevzuatTertip=3",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.3.5846.pdf",
+      "verified_at": "2026-12-17",
+      "topic": "Madde 1/B (a) ve (b) ile madde 8 mevzuat.gov.tr PDF metninden okundu"
+    },
+    {
+      "key": "tbmm_teklif_2025",
+      "apa7": "Türkiye Büyük Millet Meclisi. (2025). Bazı Kanunlarda Değişiklik Yapılmasına İlişkin Kanun Teklifi (Halil Öztürk ve arkadaşları; Başkanlığa geliş 7 Kasım 2025). https://www.tbmm.gov.tr/Yasama/KanunTeklifi/12d348f9-77ee-4f09-8b78-019a5e27521f",
+      "url": "https://www.tbmm.gov.tr/Yasama/KanunTeklifi/12d348f9-77ee-4f09-8b78-019a5e27521f",
+      "verified_at": "2026-12-17",
+      "topic": "TBMM kaydı: yapay zekâ sistemlerine ilişkin düzenleme içeren teklif komisyonda; telif hükmü içerip içermediği teyit edilemedi"
+    },
+    {
+      "key": "tr_ai_action_plan2026",
+      "apa7": "Cumhurbaşkanlığı. (2026). Türkiye Yapay Zekâ Eylem Planı (2026–2030) ile ilgili 2026/9 sayılı Cumhurbaşkanlığı Genelgesi, Resmî Gazete, 18 Ağustos 2026, Sayı 33344. https://www.alomaliye.com/2026/08/18/turkiye-yapay-zeka-eylem-plani-2026-2030/",
+      "url": "https://www.alomaliye.com/2026/08/18/turkiye-yapay-zeka-eylem-plani-2026-2030/",
+      "verified_at": "2026-12-17",
+      "topic": "Genelge künyesi ikincil bir mevzuat sitesinden (alomaliye.com) alındı; Resmî Gazete'nin kendisini açamadım"
+    },
+    {
+      "key": "eu_ai_act_art50",
+      "apa7": "Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), Article 50. https://artificialintelligenceact.eu/article/50/",
+      "url": "https://artificialintelligenceact.eu/article/50/",
+      "verified_at": "2026-12-17",
+      "topic": "Madde 50 metni (Future of Life Institute'un metin sitesinden; EUR-Lex bot denetimi nedeniyle açılamadı)"
+    },
+    {
+      "key": "eu_omnibus2026",
+      "apa7": "Regulation (EU) 2026/1744 of the European Parliament and of the Council of 8 July 2026 (Digital Omnibus on AI). https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/",
+      "url": "https://www.europarl.europa.eu/legislative-train/theme-a-new-plan-for-europe-s-sustainable-prosperity-and-competitiveness/file-digital-omnibus-on-ai?sid=10501",
+      "verified_at": "2026-12-17",
+      "topic": "Avrupa Parlamentosu Legislative Train: Parlamento 16 Haziran, Konsey 29 Haziran, imza 8 Temmuz 2026; m. 50(2) için 2 Aralık 2026. Yürürlük (27 Temmuz 2026) artificialintelligenceact.eu'dan. EUR-Lex ve Konsey sayfaları bot denetimi nedeniyle okunamadı."
+    },
+    {
+      "key": "getty_ewhc2025",
+      "apa7": "Getty Images (US), Inc. v Stability AI Ltd [2025] EWHC 2863 (Ch) (High Court of Justice, Business and Property Courts, Mrs Justice Joanna Smith DBE, 4 November 2025). https://www.judiciary.uk/judgments/getty-images-v-stability-ai/",
+      "url": "https://www.judiciary.uk/wp-content/uploads/2025/11/Getty-Images-v-Stability-AI.pdf",
+      "verified_at": "2026-12-17",
+      "topic": "Karar metninin sonuç bölümü (par. 757–758) okundu"
+    },
+    {
+      "key": "getty_ewca2026",
+      "apa7": "Getty Images (US), Inc. v Stability AI Ltd [2026] EWCA Civ 1599 (Court of Appeal, 10 December 2026).",
+      "url": "https://www.bailii.org/recent-decisions.html",
+      "verified_at": "2026-12-17",
+      "topic": "Yalnızca BAILII listesi ve hukuk bürosu özetleri görüldü; karar metni okunmadı. Çok yeni (7 gün)."
+    },
+    {
+      "key": "oecd2024",
+      "apa7": "Organisation for Economic Co-operation and Development. (2024). Explanatory memorandum on the updated OECD definition of an AI system (OECD Artificial Intelligence Papers, No. 8). OECD Publishing. https://doi.org/10.1787/623da898-en",
+      "url": "https://doi.org/10.1787/623da898-en",
+      "verified_at": "2026-12-17",
+      "topic": "Güncellenmiş OECD tanımı (PDF metni okundu; Konsey Kasım 2023'te onayladı)"
+    },
+    {
+      "key": "vam_great_exhibition",
+      "apa7": "Royal Collection Trust. (n.d.). The inauguration of the Great Exhibition: 1 May 1851. https://www.rct.uk/collection/407143/the-inauguration-of-the-great-exhibition-1-may-1851",
+      "url": "https://www.rct.uk/collection/407143/the-inauguration-of-the-great-exhibition-1-may-1851",
+      "verified_at": "2026-12-17",
+      "topic": "Büyük Sergi: 1 Mayıs–15 Ekim 1851 (RCT ve V&A kayıtları arama sonuçlarında; ayrıca V&A: https://www.vam.ac.uk/articles/the-great-exhibition-of-1851)"
+    },
+    {
+      "key": "vam_strawberry_thief",
+      "apa7": "Morris, W. (1883). Strawberry Thief [Furnishing fabric, indigo-discharge printed cotton]. Victoria and Albert Museum, London. https://collections.vam.ac.uk/item/O78889/strawberry-thief-furnishing-fabric-morris-william/",
+      "url": "https://collections.vam.ac.uk/item/O78889/strawberry-thief-furnishing-fabric-morris-william/",
+      "verified_at": "2026-12-17",
+      "topic": "Strawberry Thief 1883, Merton Abbey, indigo discharge (V&A kayıtları arama sonuçlarından)"
+    },
+    {
+      "key": "bauhaus_archiv",
+      "apa7": "Bauhaus-Archiv / Museum für Gestaltung. (n.d.). Bauhaus knowledge in a nutshell: FAQs about the Bauhaus. https://www.bauhaus.de/en/discover/article/bauhaus-knowledge-in-a-nutshell/",
+      "url": "https://www.bauhaus.de/en/discover/article/bauhaus-knowledge-in-a-nutshell/",
+      "verified_at": "2026-12-17",
+      "topic": "Bauhaus 1919 (Weimar) – 1933 (Berlin); kapanış tarihi kaynaklara göre değişir"
+    },
+    {
+      "key": "loc_ford",
+      "apa7": "Library of Congress. (n.d.). Ford implements the moving assembly line. This Month in Business History. https://guides.loc.gov/this-month-in-business-history/October/Ford",
+      "url": "https://guides.loc.gov/this-month-in-business-history/October/Ford",
+      "verified_at": "2026-12-17",
+      "topic": "Ekim 1913, Highland Park, hareketli montaj hattı"
+    },
+    {
+      "key": "chm_macintosh",
+      "apa7": "Computer History Museum. (n.d.). 1984. Computer History Timeline. https://www.computerhistory.org/timeline/1984/",
+      "url": "https://www.computerhistory.org/timeline/1984/",
+      "verified_at": "2026-12-17",
+      "topic": "Macintosh, 24 Ocak 1984 (CHM)"
+    },
+    {
+      "key": "zha_heydar",
+      "apa7": "Zaha Hadid Architects. (n.d.). Heydar Aliyev Centre. https://www.zaha-hadid.com/architecture/heydar-aliyev-centre/",
+      "url": "https://www.zha.com/architecture/heydar-aliyev-centre/",
+      "verified_at": "2026-12-17",
+      "topic": "Proje süresi 2007–2012 (ZHA sayfası); 'parametrik' sözcüğü sayfada geçmiyor; Dezeen ve ArchDaily açılışı 2013 gösteriyor"
+    },
+    {
+      "key": "guggenheim_bilbao",
+      "apa7": "Guggenheim Museum Bilbao. (n.d.). Frank Gehry. https://www.guggenheim-bilbao.eus/en/did-you-know/frank-gehry",
+      "url": "https://www.guggenheim-bilbao.eus/en/did-you-know/frank-gehry",
+      "verified_at": "2026-12-17",
+      "topic": "Bilbao: Ekim 1997 açılış, CATIA yazılımı (müze sitesi arama özetinden; sayfa içeriğini doğrudan okumadım)"
+    },
+    {
+      "key": "stability_sd2022",
+      "apa7": "Stability AI. (2022, August 22). Stable Diffusion public release. https://stability.ai/news-updates/stable-diffusion-public-release",
+      "url": "https://stability.ai/news-updates/stable-diffusion-public-release",
+      "verified_at": "2026-12-17",
+      "topic": "Stable Diffusion'ın herkese açık sürümü, 22 Ağustos 2022 (ağırlıklar, kod, Creative ML OpenRAIL-M lisansı)"
+    }
+  ],
+  "claims": [
+    {
+      "n": "1",
+      "slide_tr": "Boden'e göre yaratıcılığın üç türü var: birleştirmeci, keşfedici ve dönüştürücü.",
+      "explain_tr": "Birleştirmeci: tanıdık fikirleri beklenmedik biçimde bir araya getirir. Keşfedici: var olan bir üslup ya da kurallar alanının olanaklarını tarar. Dönüştürücü: alanın kurallarını değiştirerek önceden mümkün olmayan fikirleri mümkün kılar. Boden, çoğu yapay zekâ modelinin alanı keşfedebildiğini ama dönüştüremediğini savunur. Önerilen Türkçe terimler: birleştirmeci (kombinasyonel), keşfedici (keşifsel), dönüştürücü (dönüşümsel).",
+      "ref_keys": [
+        "boden1997_ijcai",
+        "boden1998",
+        "boden2004"
+      ],
+      "confidence": "yüksek (üçlü ayrım), orta (İngilizce terimlerin tam yazımı)",
+      "correction": "IJCAI-97 özeti üç yolu birebir sayıyor: yeni birleşimler, kavramsal alanları keşfetme, dönüştürme. 'Combinational/exploratory/transformational' adlandırması Boden'in sonraki metinlerinde (The Creative Mind, 2004) yerleşik; ben kitabın metnini açıp doğrulayamadım. Boden'in 1994 BBS özetinde aynı fikir 'improbabilist' (olasılık dışı birleşim) ve 'impossibilist' (alanın dönüştürülmesiyle mümkün olan) diye iki başlıkla geçer; slayta üç terimi koymak güvenli, iki terimi karıştırmayın."
+    },
+    {
+      "n": "2a",
+      "slide_tr": "Vera Molnár 1968'de bilgisayarla çalışmaya başladı; “machine imaginaire” (hayali makine) fikri ise 1959'a uzanır.",
+      "explain_tr": "Centre Pompidou'ya göre Molnár 1959'da, bilgisayardan önce, formları dönüştüren basit bir program gibi işleyen “machine imaginaire”ini yarattı; 1968'de Orsay'daki hesap merkezinde gerçek bilgisayarlara ulaştı. V&A, terimi elle çalışma ile algoritmik kesinlik arasındaki ortak görsel dil olarak açıklar; en erken tarihli plotter çizimi olarak Interruptions'ı (1969) gösterir.",
+      "ref_keys": [
+        "pompidou_molnar",
+        "vam_molnar_blog"
+      ],
+      "confidence": "yüksek (1968, 1959); orta (nerede olduğu)",
+      "correction": "Doğru varsayım: 1968. Dikkat: “machine imaginaire” bilgisayar kullanımından ÖNCE gelen bir yöntem/kavramdır (1959), bilgisayarın adı değil. Erişim yeri kaynaklara göre değişiyor: Pompidou Orsay hesap merkezi (gizlice, öğrenci hareketleri sırasında) diyor, başka kaynaklar Sorbonne'daki deneysel psikoloji laboratuvarını söylüyor; sunumda yer adı söylemeyin. V&A kayıtlarında Interruptions 1969 tarihli, DAM 1968/69 yazıyor. 'Fransa'nın ilk dijital çizim sanatçısı' ifadesi yalnızca Pompidou mağaza metninden, slayta koymayın."
+    },
+    {
+      "n": "2b",
+      "slide_tr": "Frieder Nake, “Hommage à Paul Klee 13/9/65 Nr. 2” (1965): plotter çiziminden serigrafi baskı.",
+      "explain_tr": "V&A kaydı (E.951-2008): eser, Nake'nin yazdığı bir algoritmanın ürettiği plotter çizimine dayanan, 49,2 × 49,2 cm, 40'lık baskı bir serigrafidir. Yazılım COMPART ER56, bilgisayar SEL ER56, çizici Zuse Graphomat Z64. Klee'nin 1929 tarihli “Hauptwege und Nebenwege” (High Roads and Byroads) resminin oranlarından yola çıkar; rastlantısal değişkenler bilgisayarın seçenekler arasında seçim yapmasını sağlar.",
+      "ref_keys": [
+        "vam_nake_hommage"
+      ],
+      "confidence": "yüksek",
+      "correction": "Başlıktaki “13/9/65”, ZKM'ye göre yapım tarihidir (13 Eylül 1965); eser numarası değil. Eser bir plotter çiziminin serigrafi baskısıdır, bilgisayar ekranında görülen bir görüntü değil. V&A açıkça 'ekranı olmayan bilgisayar' notunu düşer. Başka kaynaklar seriyi '1965–67' olarak verir (baskılar sonradan üretildi); slaytta 1965 yazmak V&A kaydıyla uyumlu."
+    },
+    {
+      "n": "2c",
+      "slide_tr": "1965'te ilk bilgisayar sanatı sergileri: Stuttgart'ta Nees (Şubat), New York'ta Noll ve Julesz (Nisan), Stuttgart'ta Nake ve Nees (Kasım).",
+      "explain_tr": "Georg Nees'in “Computergrafik” sergisi Şubat 1965'te Stuttgart Teknik Yüksekokulu'nun galerisinde açıldı. “Computer-Generated Pictures” (A. Michael Noll ve Béla Julesz, Bell Labs) 6–24 Nisan 1965'te New York'taki Howard Wise Gallery'deydi. Nake ve Nees'in ortak sergisi 5–26 Kasım 1965'te Galerie Wendelin Niedlich'teydi.",
+      "ref_keys": [
+        "hoi_1965",
+        "dam_nees"
+      ],
+      "confidence": "orta-yüksek (üç sergi ve aylar); orta (gün ayrıntıları)",
+      "correction": "Şubat sergisi: DAM yalnızca Nees'i sanatçı olarak gösteriyor; History of Information Nake'i de ekliyor. Slayta 'Nees' yazın. Tarih 4–19 ya da 5–19 Şubat olarak değişiyor (gün yazmayın). 'İlk' iddiası: DAM 'ilk kamusal bilgisayar sanatı sergisi' diyor ama bu bir ikincil kaynak iddiası; 'ilk sergiler arasında' demek daha güvenli. Bu bölüm için müze (V&A, Pompidou, MoMA) sayfasından sergi tarihi doğrulayamadım; kaynaklar DAM ve History of Information."
+    },
+    {
+      "n": "3",
+      "slide_tr": "Harold Cohen'in AARON'u 1970'lerin başında adlandırıldı; elle yazılmış kurallarla çizer, veriden öğrenen bir model değildir.",
+      "explain_tr": "Whitney (Şubat–Mayıs 2024), Cohen'in yazılımı 1960'ların sonunda UC San Diego'da tasarladığını ve 1970'lerin başında AARON adını verdiğini yazar; ayrıntılı sayfa 1973–75 arasında Stanford Yapay Zekâ Laboratuvarı'nda geliştirdiğini belirtir. AARON'u 'sembol işleyen' bir program olarak tanımlar: önden arkaya çizim gibi biçimsel kurallar, rastlantısal olaylar ve iç geri bildirimle kompozisyonu değerlendirir.",
+      "ref_keys": [
+        "whitney_cohen2024"
+      ],
+      "confidence": "orta-yüksek",
+      "correction": "1968/1972/1973 farkı gerçek: Whitney iki aşamayı ayırıyor (fikir: 1960'ların sonu; ad: 1970'lerin başı; Stanford çalışması: 1973–75). Slayta tek yıl yazmayın, 'yaklaşık 1970'lerin başı' yazın. 'Kural tabanlı, makine öğrenmesi değil' sonucu benim yorumum: Whitney sayfası 'makine öğrenmesi değildir' demiyor, kuralları, sembol işlemeyi ve veriden öğrenme anlatılmadığını belirtiyor. 'AARON hiç öğrenmez' diye kesin konuşmak yerine 'kurallarla çalışır' deyin. Computer History Museum veya Tate'te AARON kaydı bulamadım; birincil kaynak Whitney."
+    },
+    {
+      "n": "4",
+      "slide_tr": "Refik Anadol, “Unsupervised” (MoMA, 19 Kasım 2022'den itibaren): MoMA koleksiyon verisiyle eğitilmiş, StyleGAN türü bir model.",
+      "explain_tr": "MoMA basın bildirisi: 19 Kasım 2022–5 Mart 2023 olarak duyuruldu; sonradan 29 Ekim 2023'e uzatıldı ve eser MoMA koleksiyonuna alındı. Anadol 2021'de MoMA koleksiyonunun herkese açık görsel ve bilgi verisiyle bir model eğitti; MoMA'daki sürümde gerçek zamanlı ışık, hareket, ses düzeyi ve hava durumu girdisi eklendi. Stüdyo, 138.151 meta veri parçası işlendiğini, StyleGAN2 ADA kullanıldığını, veri alt kümelerinin tematik kümelere ayrıldığını yazar. İnsan ekip: veriyi seçti ve kümeledi, modeli eğitti, çevresel girdi bağlantısını kurdu. Model: bu alanda görüntüleri sürekli, gerçek zamanlı üretti.",
+      "ref_keys": [
+        "moma_anadol_press2022",
+        "moma_digital2023",
+        "anadol_studio_unsupervised",
+        "moma_anadol_work"
+      ],
+      "confidence": "orta-yüksek (tarihler, StyleGAN); orta (veri sayısı)",
+      "correction": "Eğitim verisi sayısı: MoMA'nın açabildiğim belgeleri 'MoMA koleksiyonunun 200 yıldan uzun sanatı' diyor, sayı vermiyor. 138.151 rakamı sanatçının stüdyosundan (birincil ama MoMA değil) ve NFT koleksiyonu için; basında başka rakamlar (ör. 180.000) dolaşıyor, doğrulayamadım. Slaytta 'yaklaşık 138 bin kayıt (sanatçı stüdyosuna göre)' ya da sayısız 'MoMA koleksiyon verisi' deyin. 'GAN türü': MoMA kendi belgesinde modeli adlandırmıyor; StyleGAN2 ADA ifadesi stüdyodan. İnsan/model işbölümünün ayrıntısı (sensör eşlemeleri, hangi alt kümelerin seçildiği) kaynaklarda yok; yukarıdaki 'insan ekip yaptı' cümleleri yalnızca kaynakların söylediği kadarını kapsıyor. MoMA'nın eser ve sergi sayfaları bu ortamdan 403 verdi; tarihler basın bildirilerinden."
+    },
+    {
+      "n": "5",
+      "slide_tr": "A.I. sandalyesi (2019): Starck hedef ve kısıtları verdi, Autodesk'in üretken tasarım yazılımı seçenekler üretti, Kartell üretti.",
+      "explain_tr": "Autodesk haberi (9 Nisan 2019, Milano): Starck bir araştırma prototipi olan üretken tasarım yazılımını eş-yaratıcı olarak kullandı; amaç rahat, sertifikalandırılabilecek kadar sağlam ve sade çizgili bir sandalyeydi. Yazılım enjeksiyon kalıplamayı üretim kısıtı olarak alan ilk Autodesk projesiydi; Starck istemlerini yineleyerek inceltti. Kartell endüstriyel üretimi yaptı; şirket sandalyeyi %100 geri dönüştürülmüş termoplastikten, 'insan ve yapay zekâ birleşimiyle tasarlanmış' olarak tanıtır.",
+      "ref_keys": [
+        "autodesk_starck2019",
+        "kartell_ai"
+      ],
+      "confidence": "yüksek (yıl ve taraflar); orta ('yapay zekâ' etiketi)",
+      "correction": "Yıl: 2019 (Milano Tasarım Haftası, Autodesk haberi 9 Nisan 2019). Kartell'in kendi sayfası IMM Köln 2020'de sunumu anlatıyor ve '2019 Salone' demiyor. 'Dünyanın ilk yapay zekâ tasarımı seri üretim sandalyesi' ifadesi Autodesk/Kartell'in pazarlama iddiası; bağımsız doğrulanmadı. Algoritma 'sandalye çizmedi'; hedef ve kısıtlar (malzeme, kalıp, maliyet) içinde birçok alternatif üretti ve Starck seçti/yönlendirdi. Teknik olarak bu üretken tasarımdır (kısıtlı arama), görüntü üreten üretken yapay zekâ değildir. Kartell sayfası 'üretken tasarım' terimini kullanmıyor; bu terim Autodesk'ten."
+    },
+    {
+      "n": "6a",
+      "slide_tr": "NASA'nın ST5 uydularındaki anten, evrimsel algoritmayla tasarlandı; uydular 22 Mart 2006'da fırlatıldı.",
+      "explain_tr": "NASA Tech Briefs (2010): ST5 görevinin üç uydusu 22 Mart 2006'da fırlatıldı; iki farklı evrimsel algoritma gereksinimleri karşılayan X-bant antenler tasarladı. Yörünge parametreleri değişince algoritmalarda (çoğunlukla uygunluk işlevinde) küçük değişiklikle yaklaşık bir ay içinde yeni tasarımlar elde edildi; yeni antenlerden biri göreve onaylandı ve uçuş sürümleri uydulara takıldı. JPL sayfası bunu 'Darwinci evrimi simüle eden bir bilgisayarın tasarımı' olarak anlatır.",
+      "ref_keys": [
+        "nasa_lohn2010",
+        "nasa_hornby2006",
+        "nasa_jpl_st5"
+      ],
+      "confidence": "yüksek",
+      "correction": "'2006'da uçtu' doğru (fırlatma 22 Mart 2006). 'Uzaydaki ilk bilgisayar-evrimli donanım' ifadesi NASA yazarlarının kendi iddiası; slaytta 'NASA yazarlarına göre' ekleyin ya da hiç iddiayı kullanmayın. Uçan anten, yörünge değişikliğinden sonra yeniden evrimleştirilen ikinci nesil tasarımdır, ilk tasarım değil. JPL sayfasında fırlatma yılı yok; yıl NTRS kaydından."
+    },
+    {
+      "n": "6b",
+      "slide_tr": "NASA Goddard'ın “evolved structures”ı: yapay zekâ yazılımıyla üretilen, mühendis denetiminde doğrulanan tek seferlik uzay aracı parçaları.",
+      "explain_tr": "NASA'nın 9 Şubat 2023 tarihli haberi: Ryan McClelland ticari yapay zekâ yazılımıyla tek seferlik parçalar tasarlar. Bir CAD uzmanı görev gereksinimlerini, bağlantı noktalarını ve kaçınılacak bölgeleri tanımlar; algoritma yapıyı bir iki saatte üretir; insan sonucu inceler (algoritma çok ince yapılar üretebilir) ve parçalar NASA standardı analizden geçer. McClelland, geleneksel parçalara göre ağırlıkta üçte ikiye kadar tasarruf olduğunu söylüyor.",
+      "ref_keys": [
+        "nasa_evolved_structures2023"
+      ],
+      "confidence": "yüksek (süreç), orta (ağırlık iddiası)",
+      "correction": "'Üçte ikiye kadar hafif' NASA'nın kendi tanıtım metninde McClelland'ın sözü; bağımsız ölçüm değil, 'en fazla' ifadesini koruyun. Arama sonuçlarında daha mütevazı bir örnek (EXCITE braketi, yaklaşık %26) bildirildi; slaytlarına bakmadığım için bu sayıyı kullanmayın."
+    },
+    {
+      "n": "6c",
+      "slide_tr": "Üretken tasarım: hedef ve kısıtlar verilir, algoritma çözüm arar. Üretken yapay zekâ: veriden öğrenmiş model, istemle yeni içerik üretir.",
+      "explain_tr": "Üretken tasarımda (A.I. sandalye, NASA anteni ve parçaları) insan amaç işlevini ve kısıtları belirler; çözüm arama süreci algoritmaya bırakılır. Üretken yapay zekâda (GAN, difüzyon modelleri, Stable Diffusion) model büyük bir veri kümesinden dağılımı öğrenir ve istem üzerine metin, görsel ya da ses örneği üretir.",
+      "ref_keys": [
+        "autodesk_starck2019",
+        "nasa_lohn2010",
+        "nasa_evolved_structures2023",
+        "goodfellow2014",
+        "ho2020",
+        "rombach2022",
+        "oecd2024"
+      ],
+      "confidence": "orta (kavramsal ayrım; kaynaklar tek tek kanıtlar, tanım benim)",
+      "correction": "Bu iki cümle benim sunum amaçlı özetim; tek bir yayından alıntı değil. Sınır bulanık: Autodesk'in prototipi 'yapay zekâ destekli teknikler' içerdiğini söylüyor ve NASA parçaları için 'yapay zekâ yazılımı' diyor. Evrimsel algoritmalar (ST5) veriden öğrenen modeller değildir. Slaytta 'tüm üretken tasarım yapay zekâdır/değildir' demeyin; 'kısıtlı arama' ve 'veriden öğrenilmiş model' karşıtlığıyla yetinin."
+    },
+    {
+      "n": "7",
+      "slide_tr": "Doshi ve Hauser (2024): yapay zekâ fikri alan yazarların hikâyeleri daha yaratıcı bulundu, ama hikâyeler birbirine daha çok benzedi.",
+      "explain_tr": "Çevrimiçi deneyde yazarlar kısa hikâye yazdı; bir kısmı büyük dil modelinden hikâye fikri (1 ya da 5 fikir) aldı. 293 hikâye bağımsız değerlendiricilere gitti. Yapay zekâ fikri alanların hikâyeleri daha yaratıcı, daha iyi yazılmış ve daha keyifli bulundu, özellikle daha az yaratıcı yazarlarda; ancak yapay zekâ destekli hikâyeler birbirine, yalnızca insan yazılarına göre daha benzerdi. Yazarlar tek tek kazanıyor, toplumsal yenilik daralıyor.",
+      "ref_keys": [
+        "doshi_hauser2024"
+      ],
+      "confidence": "yüksek",
+      "correction": "Kapsam kısa hikâye yazımıdır; görsel tasarım ya da resim değil. Bunu 'tasarımda da böyle' diye genellemeyin. 'Çeşitlilik azalır' = hikâyeler birbirine daha çok benzedi (benzerlik ölçümü); 'yaratıcılık ölür' anlamına gelmez. Makale yenilik indeksinde yaklaşık %5,4 (1 fikir) ve %8,1 (5 fikir) artış bildiriyor, bunlar yapay zekâ erişimi olan yazarların hikâyelerinde değerlendirici puanı artışıdır; slayta sayı koymak istemezseniz gerek yok."
+    },
+    {
+      "n": "8",
+      "slide_tr": "Bianchi vd. (2023): sıradan istemler bile metinden görsele modellerde stereotipler üretiyor; karşı istem ve güvenlik önlemleri bunu tam engellemiyor.",
+      "explain_tr": "Yazarlar Stable Diffusion ve DALL·E'yi inceledi. Basit özellik, meslek ya da nesne istemleri bile stereotipik görseller çıkardı: karakter özellikleri için beyazlığı ideal gösteren görüntüler, mesleklerde ırk ve cinsiyet eşitsizliklerinin büyütülmesi, nesnelerde Amerikan normlarının öne çıkması. Etki, istem kimlik ya da demografi sözcüğü içermese de görülüyor; karşı-stereotip isteme ve kurumsal 'güvenlik bariyerleri' kalıcı çözüm sağlamadı.",
+      "ref_keys": [
+        "bianchi2023"
+      ],
+      "confidence": "yüksek",
+      "correction": "'Amplifies at large scale' (büyük ölçekte pekiştirme) makalenin bu modellerin kitlesel kullanımına dair argümanıdır; toplumsal etkiyi ölçen bir bulgu değil. Bulgular 2022 modelleri (Stable Diffusion, DALL·E) içindir; bugünkü modeller için geçerliliği ayrıca doğrulanmadı. Sayısal bir yüzde vermedim; makaleden doğrulamadım."
+    },
+    {
+      "n": "9",
+      "slide_tr": "Luccioni vd. (2024): 1.000 çıkarım başına görsel üretimi ortalama 2,9 kWh, metin sınıflandırma yalnızca 0,002 kWh harcadı.",
+      "explain_tr": "Çalışma 10 görev, 30 veri kümesi ve 88 modelde, 8 NVIDIA A100 GPU'lu bir sunucuda 1.000 çıkarım başına enerjiyi ölçtü (Tablo 2). Ortalama değerler: metin sınıflandırma 0,002 kWh, görüntü sınıflandırma 0,007, metin üretimi 0,047, görsel üretimi 2,907 kWh (standart sapma 3,31). Makale, görsel üretiminin metin üretiminden ortalama 60 kattan fazla enerji harcadığını söyler. En karbon yoğun görsel modeli (stable-diffusion-xl-base-1.0) 1.000 çıkarım için 1.594 g CO2 üretir; bu, ortalama benzinli otomobille yaklaşık 4,1 mil.",
+      "ref_keys": [
+        "luccioni2024"
+      ],
+      "confidence": "yüksek",
+      "correction": "Ölçülen şey eğitim değil, dağıtımdaki çıkarım maliyeti. Değerler modeller üzerinden ortalamadır ve değişkenlik yüksek (görsel üretiminde std 3,31); tek bir görsel ya da tek bir uygulama için kesin rakam değildir. '1.450 kat' gibi oran benim aritmetiğim (2,907 / 0,002); makale bu oranı yazmıyor, makalenin kendi karşılaştırması 'görsel üretimi metin üretiminden 60 kat fazla'. Donanım ve 2023 model kümesi, güncel sistemleri temsil etmeyebilir. Not: makale metninde '60 kat' karşılaştırması parantez içinde '0,047 vs 2,9 kWh' diye ters sırayla yazılmış; doğru okuma metin üretimi 0,047, görsel üretimi 2,9 kWh."
+    },
+    {
+      "n": "10a",
+      "slide_tr": "ABD Telif Ofisi (Ocak 2025): yalnızca istemle üretilen çıktıda insan yazarlık yok; insanın seçimi, düzenlemesi ve değiştirmesi korunabilir.",
+      "explain_tr": "Rapor (Part 2: Copyrightability): mevcut genel kullanımdaki teknolojide istemler tek başına yeterli kontrolü sağlamaz, çünkü istemler korunamayan fikirleri aktaran talimatlardır. İnsan yazarın yapay zekâ çıktısında algılanabilir kendi özgün ifadesi, yaratıcı seçimi, düzenlemesi ya da değişiklikleri telifle korunabilir. Yapay zekâyı insan yaratıcılığına yardımcı araç olarak kullanmak korumayı etkilemez. Her durum tek tek değerlendirilir. Ülke: ABD. Tarih: Ocak 2025 (copyright.gov, 29 Ocak 2025).",
+      "ref_keys": [
+        "uscopyright2025"
+      ],
+      "confidence": "yüksek",
+      "correction": "Rapor 'istemler hiçbir zaman yeterli olmaz' demiyor: 'mevcut genel kullanılabilir teknolojide istemler tek başına yeterli kontrol sağlamıyor' diyor ve ayrıntılı istemlerin bile bugün çıktının nasıl işlendiğini belirlemediğini söylüyor; sonuç teknoloji değişirse gözden geçirilebilir. Bu bir idari rapor, mahkeme kararı değil."
+    },
+    {
+      "n": "10b",
+      "slide_tr": "ABD, Thaler v. Perlmutter: temyiz mahkemesi 18 Mart 2025'te yapay zekâyı yazar saymadı; Yüksek Mahkeme 2 Mart 2026'da başvuruyu reddetti.",
+      "explain_tr": "D.C. Circuit, ABD Telif Yasası'nın eserlerin bir insan tarafından yazılmasını gerektirdiğine hükmetti (130 F.4th 1039); karar, insanın yapay zekâ yardımıyla ürettiği eserleri dışlamıyor. Thaler, makinenin tek yazar olduğunu ısrarla savunmuştu. Yüksek Mahkeme 2 Mart 2026'da certiorari başvurusunu (No. 25-449) gerekçe göstermeden reddetti; böylece temyiz kararı kesinleşti.",
+      "ref_keys": [
+        "thaler_dccir2025",
+        "thaler_scotus_docket"
+      ],
+      "confidence": "yüksek (Yüksek Mahkeme tarihi dosyadan), orta-yüksek (D.C. Circuit künye ve tarihi ikincil)",
+      "correction": "Certiorari'nin reddi, Yüksek Mahkeme'nin gerekçesini onaylaması anlamına gelmez; yalnızca konuyu incelemediği anlamına gelir. 'Yüksek Mahkeme yapay zekâ yazar olamaz dedi' demeyin. Karar yalnızca makinenin tek başına yazar sayılıp sayılamayacağı sorusuna ilişkindir; insan katkısının ne kadarının yeterli olduğu açık kalır. D.C. Circuit karar metnini açamadım (adres 404 verdi); tarih ve künye Baker Donelson özetinden."
+    },
+    {
+      "n": "10c",
+      "slide_tr": "Türkiye, FSEK m. 1/B: eser “sahibinin hususiyetini taşıyan” ürün; eser sahibi “eseri meydana getiren” kişidir.",
+      "explain_tr": "5846 sayılı Fikir ve Sanat Eserleri Kanunu (kabul 5 Aralık 1951, Resmî Gazete 13 Aralık 1951, sayı 7981), madde 1/B (a): eser, sahibinin hususiyetini taşıyan ve ilim ve edebiyat, musiki, güzel sanatlar veya sinema eserleri sayılan her türlü fikir ve sanat ürünü; (b): eser sahibi, eseri meydana getiren kişi. Madde 8: bir eserin sahibi onu meydana getirendir. Kanun metni yapay zekâdan söz etmez.",
+      "ref_keys": [
+        "fsek5846"
+      ],
+      "confidence": "yüksek (metin)",
+      "correction": "Madde 1/B(b) güncel metninde 'gerçek' sözcüğü yok: 3/3/2004 tarihli 5101 sayılı Kanunun 28. maddesiyle metinden çıkarıldı (mevzuat.gov.tr PDF dipnotu). Bu yüzden 'FSEK gerçek kişi der' demeyin; doktrinde eser sahibinin insan olması gerektiği görüşü yaygın, ama bu kanunun açık metni değil, yorum. 'Hususiyet', FSEK m. 1/B(a)'daki ifade. Kanun numarası ve tarihler dosyadaki başlıktan."
+    },
+    {
+      "n": "10d",
+      "slide_tr": "Türkiye: yapay zekâ çıktısının telifini açıkça düzenleyen yürürlükte bir hüküm bulamadım; ilgili teklifler Meclis'te bekliyor.",
+      "explain_tr": "TBMM kaydına göre yapay zekâ sistemlerine ilişkin düzenlemeler içeren 'Bazı Kanunlarda Değişiklik Yapılmasına İlişkin Kanun Teklifi' (Halil Öztürk ve arkadaşları, 7 Kasım 2025) komisyonda. 2026/9 sayılı Cumhurbaşkanlığı Genelgesiyle 'Türkiye Yapay Zekâ Eylem Planı (2026–2030)' Resmî Gazete'nin 18 Ağustos 2026 tarihli 33344 sayılı nüshasında yayımlandı; bu belge kanun değildir ve telif hükmü içerdiğine dair kaynak bulamadım.",
+      "ref_keys": [
+        "tbmm_teklif_2025",
+        "tr_ai_action_plan2026",
+        "fsek5846"
+      ],
+      "confidence": "düşük-orta",
+      "correction": "Olumsuz bir tespit (yürürlükte hüküm yok) kesin kanıtlanamaz; 'bulamadım' dili kullanıldı. TBMM sayfasındaki teklifin telif maddeleri içerip içermediğini teyit edemedim (tam metin PDF'i okunamadı). Hukuk bürolarının bloglarında başka teklifler anılıyor (ör. FSEK değişikliği, 'Dijital Telif Hakları Kanun Teklifi', 'madde 42/D'), ancak tarih ve numaraları birbiriyle çelişiyor ve TBMM'den doğrulanmadı; slayta koymayın. Telif Hakları Genel Müdürlüğü'nün yapay zekâya özel bir görüşünü bulamadım. Eylem Planı künyesi ikincil bir mevzuat sitesinden. Sunumdan önce TBMM kanun teklifleri sayfasına bir kez daha bakın."
+    },
+    {
+      "n": "10e",
+      "slide_tr": "AB Yapay Zekâ Yasası m. 50 (şeffaflık) 2 Ağustos 2026'dan beri geçerli; piyasadaki sistemlerin işaretleme yükümlülüğü 2 Aralık 2026'da başladı.",
+      "explain_tr": "Madde 50: sohbet botları insanla etkileşimde yapay zekâ olduğunu belli etmeli (50/1); sentetik ses, görüntü, video ve metin üreten sistemlerin sağlayıcıları çıktıyı makine tarafından okunabilir biçimde işaretlemeli (50/2); deepfake kullanan uygulayıcılar içeriğin yapay üretildiğini açıklamalı, sanatsal ya da kurgusal işlerde açıklama eserin sunumunu engellemeyecek biçimde yapılabilir (50/4). Dijital Omnibüs (Tüzük (AB) 2026/1744, 8 Temmuz 2026) yüksek riskli sistemleri 2 Aralık 2027 ve 2 Ağustos 2028'e erteledi; m. 50(2) için yalnızca 2 Ağustos 2026 öncesi piyasadaki sistemlere 2 Aralık 2026'ya kadar süre tanıdı. Bugün (17 Aralık 2026) m. 50'nin tümü uygulanıyor. Ülke/kurum: Avrupa Birliği.",
+      "ref_keys": [
+        "eu_ai_act_art50",
+        "eu_omnibus2026"
+      ],
+      "confidence": "orta-yüksek",
+      "correction": "Sizin varsayımınız ('Omnibus m. 50'yi erteledi') büyük ölçüde yanlış: erteleme esas olarak yüksek riskli sistemler içindi; m. 50 yükümlülükleri yerinde kaldı, yalnızca m. 50(2) için eski sistemlere 2 Aralık 2026'ya kadar kısa bir ek süre verildi (bu süre de doldu). Omnibus'un tarihleri Parlamento Legislative Train ve artificialintelligenceact.eu'dan: Parlamento 16 Haziran, Konsey 29 Haziran, imza 8 Temmuz, yürürlük 27 Temmuz 2026. Resmî Gazete (OJ) yayın tarihi (24 Temmuz 2026) yalnızca bir arama özetinde geçiyor; EUR-Lex ve Konsey sayfaları bot denetimi yüzünden açılamadı, Tüzük metnini doğrudan okumadım. Madde 50 metni artificialintelligenceact.eu'dan, EUR-Lex'ten değil. Sunum öncesi EUR-Lex'te 2026/1744'e bakın."
+    },
+    {
+      "n": "10f",
+      "slide_tr": "Birleşik Krallık, Getty v Stability AI (4 Kasım 2025): model ağırlıkları “ihlal eden kopya” sayılmadı; yalnızca sınırlı marka ihlali bulundu.",
+      "explain_tr": "Yüksek Mahkeme (Mrs Justice Joanna Smith, [2025] EWHC 2863 (Ch), 4 Kasım 2025) kararın sonucunu şöyle özetler: ikincil telif ihlali talebi başarısız oldu; Getty marka ihlalinde yalnızca kısmen, 'tarihsel ve son derece sınırlı' biçimde haklı çıktı (belirli sürümlerde üretilen iStock ve Getty filigranları). Temyiz Mahkemesi'nin 10 Aralık 2026 tarihli kararı ([2026] EWCA Civ 1599) hukuk bürosu özetlerine göre Getty'nin ikincil ihlal temyizini reddetti.",
+      "ref_keys": [
+        "getty_ewhc2025",
+        "getty_ewca2026"
+      ],
+      "confidence": "yüksek (Yüksek Mahkeme), düşük-orta (Temyiz)",
+      "correction": "Yüksek Mahkeme kararının sonuç bölümünü (par. 757–758) birincil kaynaktan okudum. Getty'nin birincil telif ve veri tabanı hakkı iddiaları duruşmada geri çekilmişti; karar eğitimin İngiltere'de yapılıp yapılmadığı sorusunu çözmedi. 'Yapay zekâ eğitimi telif ihlali değildir' diye genellemeyin. Temyiz kararı bir hafta önce çıktı; BAILII listesi ve birkaç hukuk bürosu özeti dışında kaynak göremedim, karar metnini okumadım ve kaynaklar 'article' kavramının yorumunda birbirinden ayrılıyor. Slayta Temyiz kararını koyacaksanız metni kontrol edin."
+    },
+    {
+      "n": "11a",
+      "slide_tr": "Yapay zekâ sistemi (OECD, 2024): girdiden tahmin, içerik, öneri ya da karar üretmeyi çıkarım yoluyla belirleyen makine tabanlı sistem.",
+      "explain_tr": "OECD'nin güncellenmiş tanımı (Konsey Kasım 2023, açıklayıcı not Mart 2024, OECD AI Papers No. 8): 'Yapay zekâ sistemi, açık ya da örtük hedefler doğrultusunda, aldığı girdiden fiziksel ya da sanal ortamları etkileyebilecek tahmin, içerik, öneri veya karar gibi çıktıların nasıl üretileceğini çıkaran, makine tabanlı bir sistemdir. Farklı yapay zekâ sistemleri, dağıtım sonrası özerklik ve uyum yeteneği düzeylerinde farklılaşır.' (Türkçe çeviri bana ait.)",
+      "ref_keys": [
+        "oecd2024"
+      ],
+      "confidence": "yüksek (İngilizce metin birebir PDF'ten); Türkçe çeviri benim",
+      "correction": "'Content' (içerik) sözcüğü 2023 güncellemesiyle eklendi, böylece üretken yapay zekâ kapsama girdi. Eski tanım 'önceden belirlenmiş insan hedefleri' diyordu, yenisi 'açık ya da örtük hedefler' diyor. 'Infers' fiilini 'çıkarım yapar' diye çevirmek yerine 'nasıl üreteceğini çıkarır' daha doğru. Resmî Türkçe çeviri aramadım; çeviri bana ait olduğundan slaytta 'OECD tanımından uyarlanmıştır' yazın."
+    },
+    {
+      "n": "11b",
+      "slide_tr": "Tasarım (Simon): mevcut durumları istenen durumlara dönüştürmeye yönelik eylem planları geliştiren herkes tasarım yapar.",
+      "explain_tr": "Simon'ın ifadesi: 'Everyone designs who devises courses of action aimed at changing existing situations into preferred ones.' Üçüncü baskıda (MIT Press, 1996) 'Bilim ve tasarım' bölümünde, s. 111.",
+      "ref_keys": [
+        "simon1996"
+      ],
+      "confidence": "yüksek (cümle), orta (sayfa)",
+      "correction": "Cümle birçok kaynakta aynı geçiyor. Sayfa numarası: birkaç akademik atıf 3. baskı için s. 111 gösteriyor; bir ders notu aynı cümleyi s. 129 olarak veriyor (büyük olasılıkla 2. baskı, 1981). Kitabı kendim açamadığım için sayfayı 'ikincil kaynaklara göre' kabul edin; 'bu ifade Simon'dan' ama 'bilim ve tasarım' bölüm adını ve s. 111'i basılı kitaptan kontrol edin. Slayta İngilizce cümleyi değil Türkçe uyarlamayı koyun; çeviri bana ait."
+    },
+    {
+      "n": "12",
+      "slide_tr": "Aynı eser “yapay zekâ yapımı” etiketiyle daha az beğeniliyor (Millet vd., 2023: dört deney, N = 1.708).",
+      "explain_tr": "Millet vd.: dört deneyde (biri ön kayıtlı) aynı sanat eseri, yapay zekâ yapımı diye etiketlenince insan yapımı etiketine göre daha az tercih edildi; çünkü daha az yaratıcı algılandı ve daha az hayranlık (awe) uyandırdı. Etki, yaratıcılığın yalnızca insana özgü olduğuna inananlarda daha güçlü. Bellaiche vd. (2023): gerçekte yapay zekâ üretimi resimlere rastgele 'insan' ya da 'yapay zekâ' etiketi verildi; çalışma 1'de (N = 149, 30 resim) beğeni, güzellik, derinlik ve değer puanlarında insan etiketi lehine eğilim görüldü; çalışma 2 (N = 151) bunu yineledi.",
+      "ref_keys": [
+        "millet2023",
+        "bellaiche2023",
+        "chamberlain2018"
+      ],
+      "confidence": "yüksek",
+      "correction": "Sayılar yalnızca Millet vd.'nin özetinden (dört deney, N = 1.708) ve Bellaiche vd.'nin tam metninden (149 ve 151 katılımcı). Bellaiche çalışma 1'de beğeni için etiketin ana etkisi tek başına anlamlı değildi (p = 0,057), resim türüyle etkileşim anlamlıydı; yani etki her ölçekte ve her resimde eşit değil. 'İnsanlar yapay zekâ sanatından nefret ediyor' demeyin: bu, ortalama düzeyde bir önyargıdır ve tutuma göre değişir (Bellaiche: yapay zekâya olumlu tutum bazı değerlendirmelerde etiket etkisini yumuşatıyor). Açılış sorunuza ('kimin yaptığını bilmek bakışımızı değiştirir mi?') doğrudan cevap veriyor: evet, ortalamada değiştiriyor. Chamberlain vd. (2018) yalnızca künyeden listelendi; bulgusunu kullanmayın."
+    },
+    {
+      "n": "13a",
+      "slide_tr": "1851: Büyük Sergi, Londra (Crystal Palace)",
+      "explain_tr": "Büyük Sergi 1 Mayıs 1851'de açıldı ve 15 Ekim 1851'e kadar sürdü; mekân Hyde Park'taki Crystal Palace. Royal Collection Trust ve V&A kayıtlarına dayanıyor.",
+      "ref_keys": [
+        "vam_great_exhibition"
+      ],
+      "confidence": "yüksek",
+      "correction": "Sürenin gün sayısı kaynaklar arasında tutarsız (V&A kaydında '141 gün' yazıyor, 1 Mayıs–15 Ekim yaklaşık 168 gün); gün sayısını slayta koymayın."
+    },
+    {
+      "n": "13b",
+      "slide_tr": "1883: William Morris, “Strawberry Thief” (indigo boşaltma baskı, Merton Abbey)",
+      "explain_tr": "V&A kayıtları deseni 1883 olarak verir ve indigo boşaltma yöntemiyle, Merton Abbey atölyesinde basıldığını belirtir; bu yöntemde kırmızı ve sarı ilk kez mavi-beyaz zemine eklenen desen olarak anılır.",
+      "ref_keys": [
+        "vam_strawberry_thief"
+      ],
+      "confidence": "yüksek",
+      "correction": "V&A'nın farklı kayıtları (CIRC.90-1933, T.586-1919) kumaşın farklı örneklerine ait; yıl 1883 hepsinde tutarlı. 1955 dolayı Stead McAlpin yeniden baskısı indigo boşaltma değildir."
+    },
+    {
+      "n": "13c",
+      "slide_tr": "1919–1933: Bauhaus (Weimar, Dessau, Berlin)",
+      "explain_tr": "Bauhaus 1919'da Weimar'da Walter Gropius'la kuruldu, 1925'te Dessau'ya taşındı ve 1933'te Berlin'de Nazi baskısıyla kapandı (Bauhaus-Archiv).",
+      "ref_keys": [
+        "bauhaus_archiv"
+      ],
+      "confidence": "yüksek (yıllar)",
+      "correction": "Kuruluş yılı 1919 kesin. Kapanış tarihi kaynaklara göre değişir (Bauhaus-Archiv: Nisan 1933'te Berlin'deki binanın mühürlenmesi ve Mies'in 19 Temmuz 1933'te okulu kapatması; Dessau Vakfı: 10 Ağustos 1933). Yalnızca '1933' yazın."
+    },
+    {
+      "n": "13d",
+      "slide_tr": "1913: Ford, hareketli montaj hattı (Highland Park)",
+      "explain_tr": "Library of Congress: Henry Ford hareketli montaj hattını Ekim 1913'te Highland Park fabrikasında başlattı; Model T için montaj süresi 12,5 saatten 93 dakikaya indi.",
+      "ref_keys": [
+        "loc_ford"
+      ],
+      "confidence": "yüksek (yıl), orta (93 dakika)",
+      "correction": "93 dakika rakamı 1913'ün hemen ardından, 1914 başında oturan üç sürekli hatla ilişkilendiriliyor (The Henry Ford); öncesi için 12,5 ya da 14 saat gibi farklı rakamlar dolaşıyor. Slayta yalnızca '1913' ve hat yazın, süre vermeyin."
+    },
+    {
+      "n": "13e",
+      "slide_tr": "1963: Ivan Sutherland, Sketchpad",
+      "explain_tr": "Sutherland'in MIT doktora tezi Ocak 1963'te teslim edildi; makale 1963 Bahar Ortak Bilgisayar Konferansı'nda (AFIPS) yayımlandı. Işıklı kalemle ekrana doğrudan çizim yapılan etkileşimli grafik sistemidir.",
+      "ref_keys": [
+        "sutherland1963"
+      ],
+      "confidence": "yüksek",
+      "correction": "Bitiş sayfasını (346) hafızadan yazdım, ACM künyesinde yalnızca başlangıç sayfası 329 doğrulandı."
+    },
+    {
+      "n": "13f",
+      "slide_tr": "1984: Apple Macintosh (grafik arayüz, fare)",
+      "explain_tr": "Computer History Museum: Macintosh 24 Ocak 1984'te çıktı; fareyle çalışan grafik kullanıcı arayüzünü tüketici masaüstüne getirdi, masaüstü yayıncılık ve grafik tasarıma hızla yayıldı.",
+      "ref_keys": [
+        "chm_macintosh"
+      ],
+      "confidence": "yüksek",
+      "correction": "Grafik arayüzü ilk getiren Macintosh değildir (Xerox PARC ve Apple Lisa 1983 öncesi); 'tüketiciye ilk ulaşan yaygın grafik arayüzlü kişisel bilgisayarlardan' demek daha doğru."
+    },
+    {
+      "n": "13g",
+      "slide_tr": "Parametrik tasarım örneği: Guggenheim Bilbao (1997) ya da Haydar Aliyev Merkezi (2012)",
+      "explain_tr": "Guggenheim Bilbao Ekim 1997'de açıldı; Gehry'nin ofisi havacılık kökenli CATIA yazılımını burada ilk kez büyük ölçekte kullandı (müze sitesine göre bir mimar tarafından daha önce kullanılmamış bir yazılımdı). Haydar Aliyev Merkezi (Zaha Hadid Architects, Bakü) için ZHA proje süresini 2007–2012 olarak verir ve gelişmiş hesaplamanın proje paydaşları arasındaki karmaşıklığı yönettiğini yazar.",
+      "ref_keys": [
+        "guggenheim_bilbao",
+        "zha_heydar"
+      ],
+      "confidence": "yüksek (Bilbao 1997), orta (Haydar Aliyev yılı)",
+      "correction": "Haydar Aliyev yılı kaynaklara göre 2012 (ZHA proje sayfası) ya da 2013 (Dezeen ve ArchDaily açılış/tamamlanma); '2012–13' yazın ya da Bilbao'yu seçin. ZHA'nın sayfası 'parametrik' sözcüğünü kullanmıyor; 'parametrik' nitelemesi Dezeen'in 2026 yazılarından (parametricism terimi Patrik Schumacher, 2008). Bilbao için 'parametrik' yerine 'dijital tasarım ve üretim (CATIA)' demek daha doğru. Guggenheim sitesi, bazı yaratıcı çözümlerin düşük teknolojili olduğunu da vurguluyor; Bilbao bilgisayarın tek başına yaptığı bir bina değil."
+    },
+    {
+      "n": "13h",
+      "slide_tr": "2014: GAN (Goodfellow vd.), çekişmeli üretici ağlar",
+      "explain_tr": "Goodfellow ve arkadaşlarının makalesi NeurIPS 2014 (cilt 27) bildirilerinde yayımlandı; arXiv sürümü Haziran 2014 (1406.2661).",
+      "ref_keys": [
+        "goodfellow2014"
+      ],
+      "confidence": "yüksek (yıl); orta (cilt/sayfa künyesi hafızadan)",
+      "correction": "Cilt ve sayfa aralığını arXiv sayfasından doğrulayamadım (arXiv yalnızca yazarları ve yılı verdi). Slayta yalnızca '2014' yazın."
+    },
+    {
+      "n": "13i",
+      "slide_tr": "2022: Gizli difüzyon (latent diffusion) ve Stable Diffusion'ın herkese açılması",
+      "explain_tr": "Rombach vd. makalesi CVPR 2022'de (Haziran) yayımlandı; Stability AI Stable Diffusion'ın model ağırlıklarını ve kodunu 22 Ağustos 2022'de herkese açık yayımladı (araştırmacılara özel sürüm daha önce, 10 Ağustos).",
+      "ref_keys": [
+        "rombach2022",
+        "stability_sd2022"
+      ],
+      "confidence": "yüksek",
+      "correction": "Rombach vd.'nin ön baskısı Aralık 2021'de çıkmıştı; hakemli yayın 2022. 'Herkese açık metinden görsele üretim 2022' için yalnızca Stable Diffusion'ın açık sürümünü doğruladım; DALL·E 2 (Nisan 2022 önizleme) ve Midjourney (Temmuz 2022 açık beta) tarihlerini kendi kaynaklarından doğrulamadım, slayta koymayacaksanız sorun yok. Bu satır '2022 = kitlelerin erişimi' mesajı için Stable Diffusion tarihine dayanıyor."
+    }
+  ]
+}
