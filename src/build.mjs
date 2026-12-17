@@ -4,7 +4,7 @@ const B=import.meta.dirname,ws=B,P=path.dirname(B),rd=f=>fs.readFileSync(path.jo
 const inv=n=>{const f=path.join(ws,'inventory',n);return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null};
 const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const IMG={},ov=JSON.parse(rd('overrides.json')),exists=f=>fs.existsSync(path.join(P,'assets/images',f));
-for(const x of [...(inv('history.json')||[]),...(inv('cases.json')||[])]){if(x.missing)continue;const k=x.slot.replace('.webp',''),f=k+'.webp';if(!exists(f)){console.warn('YOK',f);continue}if(ov.skip.includes(k))continue;
+for(const x of (inv('images.json')||[])){if(x.missing)continue;const k=x.slot.replace('.webp',''),f=k+'.webp';if(!exists(f)){console.warn('YOK',f);continue}if(ov.skip.includes(k))continue;
   const lic=(x.license||'').replace(/Public domain.*/i,'Kamu malı').replace(/^CC0.*/,'CC0');IMG[k]={src:'./assets/images/'+f,alt:e(ov.alt[k]||x.title_tr),credit:e((ov.credit[k]||x.credit_tr)+(lic?' · '+lic:''))}}
 const X=inv('experiments.json')||{exp3:{prompt:'',items:[]},exp1:[]}; // deney görselleri gelene kadar ilgili slaytlar atlanır
 const EXP={live:ov.live,prompt:X.exp3.prompt,pairs:[],models:[]};

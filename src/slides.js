@@ -6,7 +6,7 @@ const abHTML=(p)=>()=>`<header class="pq"><h1 data-q></h1><div class="meta" data
 <div class="split">${bar('A',0)}${bar('B',1)}</div><p class="extra" data-extra></p>`;
 const AB=['A','B'];
 const pair=(n,o)=>{const e=EXP.pairs[n-1];if(!e)return null;const s={id:'cift'+n,kind:'ab',short:e.field,title:'İnsan mı, yapay zekâ mı?',color:'#FF3D1F',opts:AB,imgs:[`d1-${n}-a`,`d1-${n}-b`],human:e.human,truths:e.truths,
-  polls:[{k:'est',q:'Hangisi daha estetik?',main:1},{k:'yar',q:'Hangisi daha yaratıcı?'},{k:'ins',q:'Hangisini insan tasarladı?',main:1,truth:1}],m:{t:'İki görsele iyi bak.',p:e.field},...o};s.html=abHTML(s);return s};
+  polls:[{k:'est',q:'Hangisi daha estetik?',main:o.fast?0:1},{k:'yar',q:'Hangisi daha yaratıcı?'},{k:'ins',q:'Hangisini insan tasarladı?',main:1,truth:1}],m:{t:'İki görsele iyi bak.',p:e.field},...o};s.html=abHTML(s);return s};
 
 const SLIDES=[
 {id:'acilis',title:'Yapay Zekâ ve Tasarım',color:'#1F45FC',sec:60,bare:true,
@@ -17,8 +17,10 @@ const SLIDES=[
  m:{t:'Yapay Zekâ ve Tasarım',p:'Bir tasarımı kimin ürettiğini bilmek, ona bakışımızı değiştirir mi?'},
  notes:{cues:['Herkes QR kodunu okutsun. Her katılımcı ızgarada bir kareyi renklendirir.','Izgara Vera Molnár’ın yönteminden esinle bu sunum için kodlandı: solda düzen, sağda bozulma.','Soruyu yüksek sesle sor, cevap alma. Cevabı deney verecek.'],ask:'Bir tasarımı kimin ürettiğini bilmek, ona bakışımızı değiştirir mi?',next:'Teoriden önce gözünüze güvenelim.'}},
 
-pair(EXP.live[0],{sec:75,notes:{cues:['Önce estetik sorusunu aç (O tuşu). 25–30 saniye yeter.','Kapat, istersen açıkla. Sonra “Hangisini insan tasarladı?” sorusunu aç.','Üretici bilgisi yalnızca ikinci soru açıklanınca görünür.'],ask:'Kararını neye bakarak verdin?',next:'Bir çift daha görelim.'}}),
-pair(EXP.live[1],{sec:75,notes:{cues:['Aynı sıra: estetik, kapat, insan mı, kapat, açıkla.','İlk çiftte fark edilen ipuçları burada işe yaradı mı, sor.','Süre sıkışırsa yalnızca “Hangisini insan tasarladı?” sorusunu kullan.'],ask:'İlk turda kullandığın ipucu burada da çalıştı mı?',next:'Şimdi asıl soruya gelelim.'}}),
+pair(1,{sec:65,notes:{cues:['Önce estetik sorusunu aç (O tuşu). 25 saniye yeter. Kapat ve açıkla.','O tuşuna yeniden bas: “Hangisini insan tasarladı?” açılır.','Üretici bilgisi yalnızca bu ikinci soru açıklanınca görünür.'],ask:'Kararını neye bakarak verdin?',next:'Bir de bir nesneye bakalım.'}}),
+pair(2,{sec:65,notes:{cues:['Aynı sıra: estetik, sonra insan mı.','İnsan işi olan 1879 tarihli. Yapay zekâ ise daha “normal” bir çaydanlık üretti.','Aynı tarif verildi, model çapraz kulpu yapamadı.'],ask:'Tuhaf olan mı insana ait göründü, düzgün olan mı?',next:'Şimdi hızlanıyoruz, tek soru.'}}),
+pair(3,{sec:35,fast:1,notes:{cues:['Burada yalnızca “Hangisini insan tasarladı?” sorulur.','Barbier’in köşedeki G.B. imzasını sonuçtan sonra göster.'],next:'Sonuncusu.'}}),
+pair(4,{sec:35,fast:1,notes:{cues:['Tek soru: insan mı?','İnsan işi olan 1976 tarihli bir NASA çizimi.'],ask:'Dört turda ipuçların işe yaradı mı?',next:'Şimdi asıl soruya gelelim.'}}),
 
 {id:'tartisma',title:'Estetik değeri ne belirler?',color:'#FF3D1F',sec:30,cls:'bg-red',
  html:()=>`<h1 class="huge">Estetik değeri üretim biçimi mi belirler?</h1><p class="t-f" data-fact="12">${F.etiket}</p>`,
@@ -37,8 +39,8 @@ pair(EXP.live[1],{sec:75,notes:{cues:['Aynı sıra: estetik, kapat, insan mı, k
  notes:{cues:['Üç durak seç: Morris makineye itiraz etti, Bauhaus makineyle barıştı, CAD elini ekrana taşıdı.','Her dönemde “tasarım bitti” diyenler oldu.','Görsel künyeleri SOURCES.md dosyasında.'],ask:'Bugün hangi dönemdeki tartışmayı yeniden yaşıyoruz?',next:'Bilgisayarla sanat da sandığımızdan eski.'}},
 
 {id:'tarihce',title:'Kural yazmak, örüntü öğrenmek',color:'#1F45FC',sec:45,
- html:()=>`<h1>Kural yazmak, örüntü öğrenmek</h1><div class="hs">${[['h-nake','1965','Frieder Nake','Çizimi programla kurdu'],['h-molnar','1968','Vera Molnár','Düzeni azar azar bozdu'],['h-cohen-aaron','1970’ler','Harold Cohen','AARON’a kural öğretti'],['h-gan','2014','GAN','İki ağ yarışarak öğrendi'],['h-difuzyon','2020+','Difüzyon','Gürültüden görüntü kurdu']].map(([k,y,a,d],i)=>`<div class="hc c${i}">${IMG[k]?`<div class="hi"><img src="${IMG[k].src}" alt="${IMG[k].alt}"></div>`:k==='h-molnar'?'<div class="hi"><div class="mg0" data-grid="0"></div><span class="kod-n">Yöntemine gönderme, bu sunum için kodlandı</span></div>':'<div class="hi nk">'+nakeSVG()+'</div>'}<b>${y}</b><h2>${a}</h2><p>${d}</p></div>`).join('')}</div>
- <div class="hb"><span>Kuralı sanatçı yazar</span><span>Kuralı model veriden çıkarır</span></div>`,
+ html:()=>`<h1>Kural yazmak, örüntü öğrenmek</h1><div class="hs">${[[nakeSVG,'1965','Frieder Nake','Çizimi programla kurdu'],[0,'1968','Vera Molnár','Düzeni azar azar bozdu'],[cohenSVG,'1970’ler','Harold Cohen','AARON’a kural öğretti'],[ganSVG,'2014','GAN','İki ağ yarışarak öğrendi'],[difSVG,'2020+','Difüzyon','Gürültüden görüntü kurdu']].map(([k,y,a,d],i)=>`<div class="hc c${i}"><div class="hi">${k?k():'<div class="mg0" data-grid="0"></div>'}</div><b>${y}</b><h2>${a}</h2><p>${d}</p></div>`).join('')}</div>
+ <div class="hb"><span>Kuralı sanatçı yazar</span><span>Kuralı model veriden çıkarır</span></div><p class="hk0">Çizimler yöntemleri anlatmak için bu sunumda kodlandı, eserlerin kendisi değildir.</p>`,
  m:{t:'Kural yazmak, örüntü öğrenmek',p:'Algoritmik sanatın tamamı yapay zekâ sanatı değildir. Molnár ve Nake kuralı kendileri yazdı.'},
  notes:{cues:['Nake ve Molnár makine öğrenmesi kullanmadı. Kuralı kendileri yazdı.','AARON da kural tabanlıydı: Cohen bilgisini koda çevirdi.','GAN ve difüzyonda kuralı model örneklerden çıkarıyor.'],next:'Peki bu modeller nasıl çalışıyor?'}},
 
@@ -46,14 +48,14 @@ pair(EXP.live[1],{sec:75,notes:{cues:['Aynı sıra: estetik, kapat, insan mı, k
  html:()=>`<h1>Gürültüden görüntüye</h1>${IMG['u-1']?`<div class="nz">${[1,2,3,4,5].map(i=>`<img src="./assets/images/u-${i}.webp" alt="Gürültü giderme adımı ${i}">`).join('')}</div><p class="nzc"><span>Gürültü</span><span>Prompt yön verir</span><span>Görüntü</span></p>`:''}
  <div class="two-def"><div><h2>Üretken yapay zekâ</h2><p>Veriden öğrendiği örüntüyle yeni içerik üretir.</p></div><div><h2>Üretken tasarım</h2><p>Hedef ve kısıtlardan çözümler türetir.</p></div></div>`,
  m:{t:'Gürültüden görüntüye',p:'Üretken yapay zekâ veriden öğrendiği örüntüyle içerik üretir. Üretken tasarım ise hedef ve kısıtlardan çözüm türetir.'},
- notes:{cues:['Model görselleri saklayıp kesip yapıştırmaz; istatistiksel örüntü öğrenir. Yine de bazı örnekleri ezberleyebilir.','Adımlar temsilidir: sonuca gürültü ekleyerek hazırlandı.','Aynı ilke video, animasyon ve 3B üretimde de kullanılıyor.'],next:'Üretiyor. Peki yaratıcı mı? Önce tanımı siz yapın.'}},
+ notes:{cues:['Model görselleri saklayıp kesip yapıştırmaz; istatistiksel örüntü öğrenir. Yine de bazı örnekleri ezberleyebilir.','Bu, Deney 1’deki yapay zekâ posteri. Adımlar temsilidir: sonuca gürültü eklenerek hazırlandı.','Aynı ilke video, animasyon ve 3B üretimde de kullanılıyor.'],next:'Üretiyor. Peki yaratıcı mı? Önce tanımı siz yapın.'}},
 
-{id:'bulut',title:'Yaratıcılığı tek bir kelimeyle nasıl tanımlarsınız?',kind:'cloud',color:'#FFC700',sec:180,bare:true,after:'Yapay zekâ bu özelliklerden hangilerine gerçekten sahip?',
+{id:'bulut',title:'Yaratıcılığı tek bir kelimeyle nasıl tanımlarsınız?',kind:'cloud',color:'#FFC700',sec:160,bare:true,after:'Yapay zekâ bu özelliklerden hangilerine gerçekten sahip?',
  html:()=>`<header class="cq"><h1 data-q></h1><p data-cmeta></p></header><div data-cloud></div><p class="off-note">Canlı cevaplar için bağlantı gerekir.</p>`,
  m:{t:'Yaratıcılığı tek bir kelimeyle nasıl tanımlarsınız?',p:'Kelimeni düşün.'},
  notes:{cues:['Etkinliği aç, 60–90 saniye bekle. Kelimeler isimlerle birlikte düşer.','Uygunsuz kelimeyi sağdaki listeden gizle.','Kapatınca soru değişir. Buluttan iki kelime seç ve sahibine sor.','Zaman kalırsa “deneyim” ve “niyet” gibi kelimeleri ayır.'],ask:'Yapay zekâ bu özelliklerden hangilerine gerçekten sahip?',next:'Margaret Boden yaratıcılığı üçe ayırıyor.'}},
 
-{id:'boden',title:'Yaratıcılığın üç yolu',color:'#FFC700',sec:60,
+{id:'boden',title:'Yaratıcılığın üç yolu',color:'#FFC700',sec:50,
  html:()=>`<h1>Yaratıcılığın üç yolu</h1><div class="bd">
  <div><svg viewBox="0 0 500 400"><circle cx="185" cy="200" r="150" fill="#1F45FC"/><rect x="215" y="60" width="270" height="270" fill="#FFC700" style="mix-blend-mode:multiply"/></svg><h2>Birleştirmek</h2><p>Tanıdık fikirlerden yeni bağ</p></div>
  <div><svg viewBox="0 0 500 400"><g stroke="#111" stroke-width="3" fill="none">${Array.from({length:6},(_,i)=>`<path d="M${30+i*88} 20V360M30 ${20+i*68}H470"/>`).join('')}</g><path d="M30 360V292H118V156H206V224H294V88H382V20H470" fill="none" stroke="#00A35B" stroke-width="22"/></svg><h2>Keşfetmek</h2><p>Kuralların içinde yeni yol</p></div>
@@ -62,7 +64,7 @@ pair(EXP.live[1],{sec:75,notes:{cues:['Aynı sıra: estetik, kapat, insan mı, k
  m:{t:'Yaratıcılığın üç yolu',p:'Margaret Boden’a göre yaratıcılık birleştirir, keşfeder ya da kuralın kendisini dönüştürür.'},
  notes:{cues:['Sınıfın kelimelerini bu üç gruba yerleştir.','Modeller ilk ikisinde güçlü örnekler veriyor. Üçüncüsü tartışmalı.','Boden’ın görüşü tek doğru değil: bilinç ve niyeti şart koşanlar da var.'],ask:'Sonucu yaratıcı bulmak, yapanı yaratıcı saymaya yeter mi?',next:'Süreçte bu ne anlama geliyor?'}},
 
-{id:'surec',title:'Süreç döngüye girdi',color:'#FFC700',sec:60,
+{id:'surec',title:'Süreç döngüye girdi',color:'#FFC700',sec:55,
  html:()=>{const a=['Araştırma','Fikir','Eskiz','Prototip','İterasyon','Üretim','Değerlendirme'],x=i=>130+i*247;return`<h1>Süreç döngüye girdi</h1><svg class="sv" viewBox="0 0 1744 720"><g font-family="Archivo" font-weight="700" fill="#111">
  <text x="0" y="40" font-size="40" font-weight="800">Geleneksel</text><path d="M${x(0)} 130H${x(6)}" stroke="#111" stroke-width="8"/>${a.map((t,i)=>`<circle cx="${x(i)}" cy="130" r="30"/><text x="${x(i)}" y="215" text-anchor="middle" font-size="32">${t}</text>`).join('')}
  <text x="0" y="360" font-size="40" font-weight="800">Yapay zekâ destekli</text><path d="M${x(0)} 520H${x(6)}" stroke="#111" stroke-width="8"/>
@@ -72,17 +74,17 @@ pair(EXP.live[1],{sec:75,notes:{cues:['Aynı sıra: estetik, kapat, insan mı, k
  m:{t:'Süreç döngüye girdi',p:'Yapay zekâ varyasyonu hızlandırır. Soruyu kurmak, seçmek ve değerlendirmek insanda kalır.'},
  notes:{cues:['Üstte çizgisel bir özet var; gerçekte geleneksel süreç de geri döner.','Altta fikirden iterasyona kadar varyasyon ucuzluyor.','Kırmızı noktalar: sorunu kurmak, seçmek, değerlendirmek.'],ask:'Yüz seçenek varsa, hangisinin iyi olduğunu kim söylüyor?',next:'Aynı cümleyi farklı modellere verdik.'}},
 
-{id:'modeller',title:'Aynı prompt, farklı tasarımlar',short:'Model karşılaştırması',kind:'multi',color:'#00A35B',sec:180,opts:EXP.models.map(m=>m.letter),imgs:EXP.models.map(m=>m.img),truths:EXP.models.map(m=>({t:m.model,d:m.note})),
+{id:'modeller',title:'Aynı prompt, farklı tasarımlar',short:'Model karşılaştırması',kind:'multi',color:'#00A35B',sec:165,opts:EXP.models.map(m=>m.letter),imgs:EXP.models.map(m=>m.img),truths:EXP.models.map(m=>({t:m.model,d:m.note})),
  polls:[{k:'yar',q:'Hangisi en yaratıcı?',main:1},{k:'ozg',q:'Hangisi en özgün?'},{k:'uyg',q:'Hangisi uygulanabilir görünüyor?'},{k:'yze',q:'Hangisinde yapay zekâ estetiği daha belirgin?'},{k:'bri',q:'Hangisi brief’e en uygun?',main:1,truth:1}],
  html:()=>`<div class="mg n${EXP.models.length}">${EXP.models.map((m,i)=>`<figure style="--c:${['#1F45FC','#FF3D1F','#00A35B','#FFC700','#FF6BB0'][i]};--ci:${i===0?'#fff':'#111'}"><img src="${IMG[m.img].src}" alt="${IMG[m.img].alt}"><span class="let">${m.letter}</span><figcaption class="mn">${m.model}</figcaption></figure>`).join('')}</div>
  <aside class="ms"><h1 data-q></h1><div class="meta" data-meta></div><p class="pr">“${EXP.prompt}”</p><div class="hb5">${EXP.models.map((m,i)=>`<div class="hbr"><b>${m.letter}</b>${bar(m.letter,i)}</div>`).join('')}</div></aside>`,
  m:{t:'Aynı prompt, farklı tasarımlar',p:'“'+EXP.prompt+'”'},
- notes:{cues:['Promptu bir kez oku. Her modelden ilk çıktı alındı, seçme yapılmadı.','Önce “en yaratıcı”, sonra “brief’e en uygun”. Model adları ikinci soru açıklanınca görünür.','Çok oy almak teknik üstünlük ya da yapısal uygulanabilirlik kanıtı değildir.'],ask:'Kamusal kullanım ve sürdürülebilirlik bu görsellerde nasıl okunuyor?',next:'Bu görsellerin ortak yanına bakalım.'}},
+ notes:{cues:['Promptu bir kez oku. Her modelden ilk çıktı alındı, seçme yapılmadı.','Önce “en yaratıcı”, sonra “brief’e en uygun”. Model adları ikinci soru açıklanınca görünür.','B seçeneğinde model Türkçe prompta cami üretti. Dil, temsil ve önyargı üzerine konuş.','Çok oy almak teknik üstünlük ya da yapısal uygulanabilirlik kanıtı değildir.'],ask:'Kamusal kullanım ve sürdürülebilirlik bu görsellerde nasıl okunuyor?',next:'Bu görsellerin ortak yanına bakalım.'}},
 
 {id:'estetik',title:'Neden birbirine benziyor?',color:'#00A35B',sec:40,
  html:()=>`<div class="es">${EXP.models.slice(0,4).map(m=>`<img src="${IMG[m.img].src}" alt="${IMG[m.img].alt}">`).join('')}</div><h1>Neden birbirine benziyor?</h1><p>${F.homojen}</p>`,
  m:{t:'Neden birbirine benziyor?',p:F.homojen},
- notes:{cues:['Ortak öğeleri sınıfa saydır: kıvrım, yeşil çatı, cam, altın saat ışığı.','Veri setinde çok görülen, çıktıda da çok görülür. Temsil edilmeyen kültür görünmez kalır.','Bizim örneklemimiz küçük. Buradan genelleme yapmıyoruz.'],ask:'Bu müzelerden hangisi İstanbul’a ait olabilir?',next:'İnsan müdahalesi neyi değiştiriyor?'}},
+ notes:{cues:['Üçünde ortak: alacakaranlık, cam cephe, sarı iç ışık, boş meydan.','Dördüncüsü Türkçe prompta cami çizdi. Model “Türkçe” ile neyi eşleştirmiş?','Veri setinde çok görülen, çıktıda da çok görülür. Temsil edilmeyen kültür görünmez kalır.','Bizim örneklemimiz küçük. Buradan genelleme yapmıyoruz.'],ask:'Hangisinde sürdürülebilirliği görüyorsun, hangisinde yalnızca hayal ediyorsun?',next:'İnsan müdahalesi neyi değiştiriyor?'}},
 
 {id:'anadol',title:'Unsupervised',color:'#00A35B',sec:40,cls:'full',
  html:()=>`${pic('v-anadol','bleed')}<div class="fs-b"><h1>Unsupervised</h1><div><p><b>İnsan</b>${F.anadolI}</p><p><b>Algoritma</b>${F.anadolA}</p></div></div>`,
@@ -100,8 +102,8 @@ pair(EXP.live[1],{sec:75,notes:{cues:['Aynı sıra: estetik, kapat, insan mı, k
  notes:{cues:['Üç rol art arda değil, aynı kişide birlikte duruyor.','Prompt yazmak başlangıç. Asıl beceri eleştirel değerlendirme.','Teknik bilgi, sonucu yargılayabilmek için hâlâ gerekli.'],next:'Peki herkes üretebiliyorsa?'}},
 
 {id:'herkes',title:'Herkes üretebiliyorsa herkes tasarımcı mıdır?',color:'#FF6BB0',sec:20,
- html:()=>`${pic('d-herkes','hk')}<h1>Herkes üretebiliyorsa herkes tasarımcı mıdır?</h1>`,
- m:{t:'Herkes tasarım üretebiliyorsa herkes tasarımcı mıdır?',p:'Erişim genişliyor. Sorumluluk kimde?',img:'d-herkes'},
+ html:()=>`<div class="hk" data-grid="81"></div><h1>Herkes üretebiliyorsa herkes tasarımcı mıdır?</h1>`,
+ m:{t:'Herkes tasarım üretebiliyorsa herkes tasarımcı mıdır?',p:'Erişim genişliyor. Sorumluluk kimde?'},
  notes:{cues:['Fotoğraf makinesi ve masaüstü yayıncılıkta da aynı soru soruldu.','Erişim kazancı gerçek, yaratıcı emeğin ücret baskısı da gerçek.'],ask:'Profesyoneli amatörden ayıran üretmek mi, sorumluluk almak mı?',next:'Sorumluluk, eser sahipliğini de getiriyor.'}},
 
 {id:'ozgun',title:'Üretmek ile tasarlamak aynı mı?',color:'#FF6BB0',sec:30,
@@ -110,7 +112,7 @@ pair(EXP.live[1],{sec:75,notes:{cues:['Aynı sıra: estetik, kapat, insan mı, k
  notes:{cues:['Duchamp nesneyi üretmedi; seçti, imzaladı, bağlamını değiştirdi.','Hukuk ülkeden ülkeye değişir. Slayttakiler bugünkü durumun özetidir, hukuki görüş değildir.','Seçme ve düzenleme insan katkısı sayılabilir; kapsamı tartışmalı.'],ask:'Bir eseri üretmek ile tasarlamak aynı şey midir?',next:'Sahiplik etik sorunların yalnızca biri.'}},
 
 {id:'etik',title:'Bedeli kim ödüyor?',color:'#FF6BB0',sec:30,
- html:()=>`${pic('e-emek','et')}<div class="er"><h1>Bedeli kim ödüyor?</h1><ul><li><b>Emek</b>${F.emek}</li><li><b>Önyargı</b>${F.onyargi}</li><li><b>Enerji</b>${F.enerji}</li></ul></div>`,
+ html:()=>`${pic('e-emek','et')}<div class="er"><h1>Bedeli kim ödüyor?</h1><ul><li><b>Emek</b>${F.emek}</li><li><b>Önyargı</b>${F.onyargi}<small>Bianchi vd., 2023</small></li><li><b>Enerji</b>${F.enerji}<small>Luccioni vd., 2024</small></li></ul></div>`,
  m:{t:'Bedeli kim ödüyor?',p:'Eğitim verisi, sanatçı emeği, önyargı, enerji ve şeffaflık.',img:'e-emek'},
  notes:{cues:['Üç başlıktan birini seç, hepsini okuma.','AB’de yapay içeriğin işaretlenmesi Yapay Zekâ Yasası’nın 50. maddesinde düzenleniyor.','Kaynaklar yedek kaynakça slaytında.'],next:'Buradan nereye gidiyoruz?'}},
 
@@ -130,7 +132,6 @@ pair(EXP.live[1],{sec:75,notes:{cues:['Aynı sıra: estetik, kapat, insan mı, k
  notes:{cues:['Soruyu oku ve sus. Izgaradaki renkli kareler sınıfın kendisi.','Dersten sonra: CSV indir, sonra odayı sil.']}},
 
 /* Yedek slaytlar */
-...[1,2,3,4].filter(n=>!EXP.live.includes(n)).map(n=>pair(n,{backup:true,notes:{cues:['Zaman kalırsa kullan. Aynı sırayı izle.','Üretici bilgisi “Hangisini insan tasarladı?” açıklanınca görünür.']}})),
 {id:'alanlar',title:'Alanlarda yapay zekâ',backup:true,color:'#00A35B',
  html:()=>`<h1>Alanlarda hesaplama ve yapay zekâ</h1><div class="al">${['a-mimarlik','a-moda','a-animasyon','a-arayuz','a-grafik'].filter(k=>IMG[k]).slice(0,4).map(k=>pic(k)).join('')}</div>`,
  m:{t:'Alanlarda yapay zekâ',p:'Mimarlık, moda, sinema ve arayüz örnekleri.'},notes:{cues:['Her örnekte insan ile algoritmanın payını ayır.','Hesaplamalı tasarım ile yapay zekâyı karıştırma.']}},

@@ -1,0 +1,202 @@
+[
+ {
+  "slot": "t1-endustri",
+  "file": "assets/images/t1-endustri.webp",
+  "title_tr": "J. McNeven, Crystal Palace, 1851",
+  "credit_tr": "J. McNeven, Crystal Palace, 1851",
+  "license": "Kamu malı",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Crystal_Palace_-_interior.jpg",
+  "note": "",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "t2-arts-crafts",
+  "file": "assets/images/t2-arts-crafts.webp",
+  "title_tr": "William Morris, Strawberry Thief, 1883",
+  "credit_tr": "William Morris, Strawberry Thief, 1883",
+  "license": "Kamu malı",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Textile,_Strawberry_Thief,_designed_1883,_printed_ca._1934_(CH_18340065).jpg",
+  "note": "Cooper Hewitt örneği, yaklaşık 1934 baskısı",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "t3-bauhaus",
+  "file": "assets/images/t3-bauhaus.webp",
+  "title_tr": "Bauhaus binası, Dessau",
+  "credit_tr": "Bauhaus binası, Dessau. Fotoğraf: JensKunstfreund, 2025",
+  "license": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Außenansichten_des_Bauhaus-Gebäudes_in_Dessau_01.jpg",
+  "note": "Bina 1925–26",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "t4-seri-uretim",
+  "file": "assets/images/t4-seri-uretim.webp",
+  "title_tr": "Ford montaj hattı, Kopenhag, 1923",
+  "credit_tr": "Ford montaj hattı, Kopenhag, 1923. Fotoğraf: Peter Elfelt",
+  "license": "Kamu malı",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ford_assembly_line_in_Copenhagen_1923.jpg",
+  "note": "Slayttaki 1913, hareketli hattın Highland Park’ta başladığı yıldır",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "t5-cad",
+  "file": "assets/images/t5-cad.webp",
+  "title_tr": "Ivan Sutherland, Sketchpad, 1963",
+  "credit_tr": "Ivan Sutherland, Sketchpad, 1963",
+  "license": "CC BY-SA 3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:SketchpadDissertation-Fig1-2.tif",
+  "note": "Tarama: Kerry Rodden",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "t6-dijital",
+  "file": "assets/images/t6-dijital.webp",
+  "title_tr": "Macintosh, 1984",
+  "credit_tr": "Macintosh, 1984. Fotoğraf: Bernard Gotfryd",
+  "license": "Kamu malı",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_and_Macintosh_computer,_January_1984,_by_Bernard_Gotfryd_-_edited.jpg",
+  "note": "",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "t7-parametrik",
+  "file": "assets/images/t7-parametrik.webp",
+  "title_tr": "Zaha Hadid Architects, Haydar Aliyev Merkezi, 2012",
+  "credit_tr": "Zaha Hadid Architects, Haydar Aliyev Merkezi, 2012. Fotoğraf: Emin Allahverdi",
+  "license": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Heydar_Aliyev_Center_1.3.jpg",
+  "note": "Fotoğraf 2018",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "t8-uretken",
+  "file": "assets/images/t8-uretken.webp",
+  "title_tr": "HiDream-I1 Dev çıktısı, 2026",
+  "credit_tr": "HiDream-I1 Dev çıktısı, 2026",
+  "license": "",
+  "source_url": null,
+  "note": "Bu sunum için üretildi",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "r-atolye",
+  "file": "assets/images/r-atolye.webp",
+  "title_tr": "Dizgi masası, De Telegraaf, 1949",
+  "credit_tr": "Dizgi masası, De Telegraaf, 1949. Fotoğraf: Willem van de Poll",
+  "license": "CC0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:De_opmaker_op_de_zetterij_van_dagblad_De_Telegraaf_is_aan_steen_bezig_het_lo,_Bestanddeelnr_252-0359.jpg",
+  "note": "",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "g-gelecek",
+  "file": "assets/images/g-gelecek.webp",
+  "title_tr": "ICD/ITKE, robotla sarılmış elyaf pavyon, Stuttgart",
+  "credit_tr": "ICD/ITKE, robotla sarılmış elyaf pavyon, Stuttgart",
+  "license": "",
+  "source_url": null,
+  "note": "Görsele bakılarak ICD/ITKE Araştırma Pavyonu 2016–17 olarak tanındı; fotoğrafçı ve lisans kayda geçmedi",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "v-anadol",
+  "file": "assets/images/v-anadol.webp",
+  "title_tr": "Refik Anadol, Unsupervised, MoMA, 2022",
+  "credit_tr": "Refik Anadol, Unsupervised, MoMA, 2022",
+  "license": "",
+  "source_url": null,
+  "note": "Fotoğrafçı ve lisans kayda geçmedi",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "v-evolved-antenna",
+  "file": "assets/images/v-evolved-antenna.webp",
+  "title_tr": "NASA, ST5 evrimsel anteni, 2006",
+  "credit_tr": "NASA, ST5 evrimsel anteni, 2006",
+  "license": "Kamu malı",
+  "source_url": "https://commons.wikimedia.org/wiki/File:St_5-xband-antenna.jpg",
+  "note": "",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "v-generative-design-2",
+  "file": "assets/images/v-generative-design-2.webp",
+  "title_tr": "NASA Goddard, evrimsel yapı parçaları",
+  "credit_tr": "NASA Goddard, evrimsel yapı parçaları",
+  "license": "",
+  "source_url": null,
+  "note": "NASA görseli olarak tanındı; kaynak sayfası kayda geçmedi",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "v-generative-design",
+  "file": "assets/images/v-generative-design.webp",
+  "title_tr": "Ryan McClelland, evrimsel yapı parçasıyla. NASA",
+  "credit_tr": "Ryan McClelland, evrimsel yapı parçasıyla. NASA",
+  "license": "",
+  "source_url": null,
+  "note": "NASA görseli olarak tanındı; kaynak sayfası kayda geçmedi",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "r-kurator",
+  "file": "assets/images/r-kurator.webp",
+  "title_tr": "Fotoğrafçının seçim izleriyle kontak baskı",
+  "credit_tr": "Fotoğrafçının seçim izleriyle kontak baskı",
+  "license": "",
+  "source_url": null,
+  "note": "Fotoğrafçı ve lisans kayda geçmedi",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "k-duchamp",
+  "file": "assets/images/k-duchamp.webp",
+  "title_tr": "Marcel Duchamp, Çeşme, 1917",
+  "credit_tr": "Marcel Duchamp, Çeşme, 1917. Fotoğraf: Alfred Stieglitz",
+  "license": "Kamu malı",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Duchamp_Fountaine.jpg",
+  "note": "",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "e-emek",
+  "file": "assets/images/e-emek.webp",
+  "title_tr": "Yazarlar Sendikası grevi, Los Angeles, 2023",
+  "credit_tr": "Yazarlar Sendikası grevi, Los Angeles, 2023",
+  "license": "",
+  "source_url": null,
+  "note": "Pankart: “WGAW wrote ChatGPT this”. Fotoğrafçı ve lisans kayda geçmedi",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "a-mimarlik",
+  "file": "assets/images/a-mimarlik.webp",
+  "title_tr": "Studio Fuksas, Shenzhen Bao’an Havalimanı, 2013",
+  "credit_tr": "Studio Fuksas, Shenzhen Bao’an Havalimanı, 2013",
+  "license": "",
+  "source_url": null,
+  "note": "Hesaplamalı tasarım, yapay zekâ değil. Fotoğrafçı ve lisans kayda geçmedi",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "a-moda",
+  "file": "assets/images/a-moda.webp",
+  "title_tr": "Iris van Herpen, 3B baskı giysi",
+  "credit_tr": "Iris van Herpen, 3B baskı giysi",
+  "license": "",
+  "source_url": null,
+  "note": "Hesaplamalı tasarım, yapay zekâ değil. Yıl, fotoğrafçı ve lisans kayda geçmedi",
+  "accessed": "2026-12-17"
+ },
+ {
+  "slot": "a-animasyon",
+  "file": "assets/images/a-animasyon.webp",
+  "title_tr": "Hareket yakalama stüdyosu",
+  "credit_tr": "Hareket yakalama stüdyosu",
+  "license": "",
+  "source_url": null,
+  "note": "Fotoğrafçı ve lisans kayda geçmedi",
+  "accessed": "2026-12-17"
+ }
+]

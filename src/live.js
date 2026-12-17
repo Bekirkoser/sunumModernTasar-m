@@ -303,7 +303,7 @@ const Host={
     if(h.dataset.k===k){setText($('[data-rc]',h),a?`${a.response_count} / ${s.participant_count} cevap`:'');return}h.dataset.k=k;
     if(s.phase!=='presenting')return h.replaceChildren(el('p',{class:'hintbox',text:s.phase==='lobby'?'Katılımcılar QR kodunu okutuyor. Hazır olduğunda sunumu başlat.':'Oturum bitti. Oturum menüsünden CSV indirebilir ve odayı silebilirsin.'}));
     if(!polls.length)return h.replaceChildren();
-    const dur=store.get('sure',40),sel=el('select',{id:'dur',onchange:e=>store.set('sure',+e.target.value)},[[20,'20 sn'],[30,'30 sn'],[40,'40 sn'],[60,'60 sn'],[90,'90 sn'],[0,'Süresiz']].map(([v,t])=>el('option',{value:v,selected:v===dur,text:t})));
+    const dur=store.get('sure',20),sel=el('select',{id:'dur',onchange:e=>store.set('sure',+e.target.value)},[[20,'20 sn'],[30,'30 sn'],[40,'40 sn'],[60,'60 sn'],[90,'90 sn'],[0,'Süresiz']].map(([v,t])=>el('option',{value:v,selected:v===dur,text:t})));
     const open=a?.status==='open',names={idle:'Açılmadı',open:'Açık',closed:'Kapandı, sonuç gizli',revealed:'Açıklandı'};
     const rows=polls.map(p=>{
       const cur=a?.prompt===p.q,l=this.last(p),st=cur?a.status:l?(this.shown.includes(l.id)?'revealed':'closed'):'idle';
@@ -316,7 +316,7 @@ const Host={
   },
   open(S,p,again){
     if(again&&this.armed!==p.k){this.armed=p.k;this.draw();setTimeout(()=>{this.armed=null;this.draw()},4000);return}
-    this.armed=null;const cloud=S.kind==='cloud',d=store.get('sure',40);
+    this.armed=null;const cloud=S.kind==='cloud',d=store.get('sure',20);
     return this.act('open',{kind:cloud?'word_cloud':'poll',prompt:p.q,options:cloud?[]:S.opts,...(d?{duration_seconds:cloud?Math.max(d,60):d}:{})});
   },
   moderate(S){
@@ -372,7 +372,7 @@ const Host={
     const u=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'})),a=el('a',{href:u,download:`sinif-sonuclari-${this.code}.csv`});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);this.csvText=t;
   },
   key(k){
-    if(!this.st||$('dialog'))return;
+    if(!this.st||$('dialog[open]'))return;
     if(['ArrowRight','PageDown',' '].includes(k))this.move(1);else if(['ArrowLeft','PageUp'].includes(k))this.move(-1);
     else if(/^o$/i.test(k))this.step();else if(/^p$/i.test(k))this.openStage();else if(/^s$/i.test(k))this.panel('all');
   },

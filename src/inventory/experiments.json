@@ -1,0 +1,161 @@
+{
+ "exp3": {
+  "prompt": "2050 yılında kullanılmak üzere doğadan ilham alan, sürdürülebilir ve kamusal kullanıma açık bir sanat müzesi tasarla.",
+  "aspect": "4:3",
+  "selection_rule_tr": "Her modelden yalnızca ilk çıktı alındı, seçme yapılmadı. Tohum 42.",
+  "items": [
+   {
+    "file": "d3-a.webp",
+    "letter": "A",
+    "model": "SANA-Sprint 1.6B",
+    "desc_tr": "Alacakaranlıkta sivri kemerli, çok katlı bir yapı",
+    "note_tr": "NVIDIA. İlk çıktı.",
+    "settings": "2 adım, yönlendirme 4,5",
+    "provider_endpoint": "efficient-large-model-sanasprint.hf.space"
+   },
+   {
+    "file": "d3-b.webp",
+    "letter": "B",
+    "model": "FLUX.1 schnell",
+    "desc_tr": "Meydanda kubbeli ve minareli taş bir yapı",
+    "note_tr": "Black Forest Labs. Türkçe prompta cami üretti.",
+    "settings": "4 adım",
+    "provider_endpoint": "black-forest-labs-flux-1-schnell.hf.space"
+   },
+   {
+    "file": "d3-c.webp",
+    "letter": "C",
+    "model": "HiDream-I1 Dev",
+    "desc_tr": "Islak bir meydanda kıvrımlı beyaz kabuklu bir yapı ve ziyaretçiler",
+    "note_tr": "HiDream.ai. İlk çıktı.",
+    "settings": "varsayılan",
+    "provider_endpoint": "hidream-ai-hidream-i1-dev.hf.space"
+   },
+   {
+    "file": "d3-d.webp",
+    "letter": "D",
+    "model": "Z-Image Turbo",
+    "desc_tr": "Cam cepheli yuvarlak bir yapı, içinde spiral merdiven",
+    "note_tr": "Tongyi-MAI. İlk çıktı.",
+    "settings": "8 adım",
+    "provider_endpoint": "tongyi-mai-z-image-turbo.hf.space"
+   }
+  ],
+  "not_available": [
+   {
+    "model": "ChatGPT görsel üretimi",
+    "reason": "Hesap gerektiriyor"
+   },
+   {
+    "model": "Midjourney",
+    "reason": "Hesap gerektiriyor"
+   },
+   {
+    "model": "Adobe Firefly",
+    "reason": "Hesap gerektiriyor"
+   },
+   {
+    "model": "Gemini",
+    "reason": "Hesap gerektiriyor"
+   },
+   {
+    "model": "FLUX.2 dev",
+    "reason": "Ücretsiz uç nokta hata verdi"
+   },
+   {
+    "model": "FLUX.2 klein",
+    "reason": "Ücretsiz uç nokta hata verdi"
+   },
+   {
+    "model": "Qwen-Image",
+    "reason": "Ücretsiz uç nokta hata verdi"
+   }
+  ]
+ },
+ "exp1": [
+  {
+   "pair": 1,
+   "field_tr": "Grafik tasarım",
+   "human": {
+    "file": "d1-1-b.webp",
+    "credit_tr": "NASA/JPL-Caltech, Planet Hop from TRAPPIST-1e",
+    "source_url": "https://science.nasa.gov/exoplanets/exoplanet-travel-bureau/"
+   },
+   "ai": {
+    "file": "d1-1-a.webp",
+    "model": "HiDream-I1 Dev",
+    "prompt": "Vintage-style space tourism travel poster, flat graphic illustration, portrait format. View from inside a spacecraft cabin: dark silhouettes of two passengers at a large curved window, outside a deep red and violet alien ocean under a starry sky with several crescent planets. Limited palette of crimson, magenta, navy and black, soft grain, bold simple shapes. Title lettering at the bottom reading \"KEPLER BAY\".",
+    "settings": "tohum 42, varsayılan ayarlar",
+    "tries": 1,
+    "date": "2026-12-17",
+    "credit_tr": "HiDream-I1 Dev, 2026",
+    "provider_endpoint": "hidream-ai-hidream-i1-dev.hf.space"
+   },
+   "alt_a_tr": "Uzay aracının penceresinden kızıl okyanusa bakan iki yolcu, poster",
+   "alt_b_tr": "Uzay aracının penceresinden hilal gezegenlere bakan yolcular, poster"
+  },
+  {
+   "pair": 2,
+   "field_tr": "Endüstriyel tasarım",
+   "human": {
+    "file": "d1-2-a.webp",
+    "credit_tr": "Christopher Dresser, James Dixon & Sons için, yaklaşık 1879",
+    "source_url": "https://collections.vam.ac.uk/item/O123889"
+   },
+   "ai": {
+    "file": "d1-2-b.webp",
+    "model": "HiDream-I1 Dev",
+    "prompt": "Museum collection photograph of an unusual geometric silver-plated teapot: a squat hemispherical dome body with a flat lid and a tiny ball knob, three short straight peg feet, a plain straight tube spout angled upward, and a long straight black wooden handle rod set at a steep diagonal, held up by two thin angled metal struts like a small bridge. Satin silver with soft reflections and a few faint surface marks, shown in side view, slightly from above, even soft studio light, plain light grey gradient backdrop with a soft shadow, sharp focus, high resolution, no text.",
+    "settings": "tohum 42, varsayılan ayarlar",
+    "tries": "3 denemeden 2.",
+    "date": "2026-12-17",
+    "credit_tr": "HiDream-I1 Dev, 2026",
+    "provider_endpoint": "hidream-ai-hidream-i1-dev.hf.space"
+   },
+   "alt_a_tr": "Yarım küre gövdeli, çapraz siyah kulplu metal çaydanlık",
+   "alt_b_tr": "Küre gövdeli, üç ayaklı, siyah kulplu metal çaydanlık"
+  },
+  {
+   "pair": 3,
+   "field_tr": "İllüstrasyon",
+   "human": {
+    "file": "d1-3-a.webp",
+    "credit_tr": "George Barbier, kitap illüstrasyonu, 20. yüzyıl başı",
+    "source_url": null
+   },
+   "ai": {
+    "file": "d1-3-b.webp",
+    "model": "HiDream-I1 Dev",
+    "prompt": "Art deco fashion plate from the 1920s, pochoir hand-coloured print with fine black ink outlines and flat muted colours. An elegant young man in a pale blue tailcoat and slim trousers leans against the stone base of a large sculpted lion, holding a hat and a flowing green scarf. Orange sunset sky with small stylised clouds, low desert horizon with tiny palm trees, thin frame border, landscape format.",
+    "settings": "tohum 42, varsayılan ayarlar",
+    "tries": 1,
+    "date": "2026-12-17",
+    "credit_tr": "HiDream-I1 Dev, 2026",
+    "provider_endpoint": "hidream-ai-hidream-i1-dev.hf.space"
+   },
+   "alt_a_tr": "Sfenkse yaslanan, açık mavi fraklı bir adam",
+   "alt_b_tr": "Aslan heykeline yaslanan, açık mavi fraklı bir adam"
+  },
+  {
+   "pair": 4,
+   "field_tr": "Mekân konsepti",
+   "human": {
+    "file": "d1-4-b.webp",
+    "credit_tr": "Rick Guidice, NASA Ames, Bernal Küresi, 1976",
+    "source_url": "https://nss.org/settlement/nasa/70sArtHiRes/70sArt/art.html"
+   },
+   "ai": {
+    "file": "d1-4-a.webp",
+    "model": "HiDream-I1 Dev",
+    "prompt": "1970s gouache concept painting of the interior of a giant cylindrical space habitat, looking along its axis. Curved landscape of fields, villages, trees and a river wraps all the way around, bright ring of sunlight and a metal docking structure at the centre, a small orange glider flying, a group of people having a picnic in the foreground bottom right. Realistic painterly brushwork, saturated greens, landscape format.",
+    "settings": "tohum 42, varsayılan ayarlar",
+    "tries": 1,
+    "date": "2026-12-17",
+    "credit_tr": "HiDream-I1 Dev, 2026",
+    "provider_endpoint": "hidream-ai-hidream-i1-dev.hf.space"
+   },
+   "alt_a_tr": "Dairesel bir açıklıktan görünen nehir, tarlalar ve küçük bir uçak",
+   "alt_b_tr": "İçe kıvrılan yerleşimler, nehir ve ön planda bir grup insan"
+  }
+ ]
+}
