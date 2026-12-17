@@ -4,7 +4,7 @@
 
 ## Nasıl test edildi
 
-`presentation_setup.sql` bu bilgisayarda gerçek Postgres motorunda (PGlite) çalıştırıldı. Giriş ve Realtime yerel olarak taklit edildi. Chrome'da 1 sunucu ekranı ve 8 telefon boyutunda katılımcı ayrı profillerle açıldı. Sunum baştan sona yalnızca → tuşuyla yürütüldü: 24 slayt, 8 oylama, 1 kelime bulutu. **28/28 kontrol geçti.**
+`presentation_setup.sql` bu bilgisayarda gerçek Postgres motorunda (PGlite) çalıştırıldı. Giriş ve Realtime yerel olarak taklit edildi. Chrome'da 1 sunucu ekranı ve 8 telefon boyutunda katılımcı ayrı profillerle açıldı. Sunum baştan sona yalnızca → tuşuyla yürütüldü: 24 slayt, 8 oylama, 1 kelime bulutu. **29/29 kontrol geçti.**
 
 | Alan | Sonuç |
 |---|---|
@@ -24,8 +24,8 @@
 
 ## Henüz test edilmedi
 
-- **Gerçek Supabase ile öğrenci katılımı.** Sunucu girişi ve oda açma gerçek projede çalıştı. Anonim giriş kapalı olduğu için öğrenci katılımı denenemedi.
-- **Gerçek telefonlar ve QR okutma.**
+- **Gerçek Supabase ile kalabalık oturum.** Sunucu girişi, oda açma ve tek bir katılımcının oy vermesi gerçek projede çalıştı. Birden çok gerçek telefonla denenmedi.
+- **Farklı telefon modelleri ve uzaktan QR okutma.**
 - **Aynı ağdan kalabalık giriş.** Supabase giriş sınırına bağlı.
 - **20 dakikalık sözlü prova.**
 

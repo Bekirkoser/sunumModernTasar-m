@@ -293,19 +293,20 @@ const Host={
     if(S.kind&&S.kind!=='final'){
       if(this.isOpen(a))return{t:S.kind==='cloud'?'Kelimeleri kapat →':'Oylamayı kapat →',f:()=>Date.now()-(this.openAt||0)<1500?null:this.act('close',{activity_id:a.id})};
       if(a?.kind==='poll'&&a.status!=='revealed')return{t:'Sonucu göster →',f:()=>this.act('reveal',{activity_id:a.id})};
-      const p=this.pollsOf(S).find(p=>p.main&&!this.asked.includes(this.i+p.q));if(p)return{t:S.kind==='cloud'?'Kelimeleri topla →':`Soruyu aç: ${p.q} →`,f:()=>this.open(p)};
+      const p=this.pollsOf(S).find(p=>p.main&&!this.asked.includes(this.i+p.q));if(p)return{auto:true,t:S.kind==='cloud'?'Kelimeleri topla →':`Soruyu aç: ${p.q} →`,f:()=>this.open(p)};
     }
     const n=S.backup?this.ret??MAIN-1:this.i+1;return S.backup||n<MAIN?{t:S.backup?'Ana akışa dön →':'Sonraki slayt →',f:()=>this.goto(n)}:{t:'Sunumun sonu'};
   },
-  async next(){if(this.st&&!this.busy)await this.plan().f?.()},
-  async back(){if(!this.st||this.st.phase!=='presenting'||this.busy)return;const t=SLIDES[this.i].backup?this.ret??0:this.i-1;if(t>=0)await this.goto(t)},
-  open(p){const S=SLIDES[this.i],cloud=S.kind==='cloud',d=store.get('sure',20);this.openAt=Date.now();
+  async next(){if(this.st&&!this.busy&&!this.going)await this.plan().f?.()},
+  async back(){if(!this.st||this.st.phase!=='presenting'||this.busy||this.going)return;const t=SLIDES[this.i].backup?this.ret??0:this.i-1;if(t>=0)await this.goto(t)},
+  open(p){const S=SLIDES[this.i],cloud=S.kind==='cloud',d=store.get('sure',30);this.openAt=Date.now();
     return this.act('open',{kind:cloud?'word_cloud':'poll',prompt:p.q,options:cloud?[]:S.opts,...(d?{duration_seconds:cloud?Math.max(d,90):d}:{})})},
   async goto(t){
     const a=this.st?.activity;if(this.st?.phase!=='presenting')return toast('Önce sunumu başlat.');if(t===this.i)return;
     if(this.isOpen(a)&&!await this.act('close',{activity_id:a.id}))return;
     if(SLIDES[t].backup&&!SLIDES[this.i].backup){this.ret=this.i;this.keep()}
-    return this.act('slide',{slide_index:t});
+    /* Etkinlikli slayta gelince ilk soru kendiliğinden açılır; daha önce sorulmuşsa açılmaz. */
+    this.going=true;try{const d=await this.act('slide',{slide_index:t});if(d&&this.i===t){const p=this.plan();if(p.auto)await p.f()}return d}finally{this.going=false}
   },
   async act(a,p={}){
     if(this.busy)return false;this.busy=true;
@@ -320,7 +321,7 @@ const Host={
       const q=el('div',{class:'qr'}),u=joinURL(this.code);q.innerHTML=qrSVG(u);d.append(head('Telefonunla katıl'));if(!isPublic())d.append(el('p',{class:'warnbox',text:'Bu adres herkese açık HTTPS değil. Telefonlar bu QR ile bağlanamaz.'}));
       d.append(q,el('p',{class:'bigcode',text:this.code}));
     }else if(t==='ask'){
-      const S=SLIDES[this.i],sel=el('select',{id:'dur',onchange:e=>store.set('sure',+e.target.value)},[[20,'20 sn'],[30,'30 sn'],[40,'40 sn'],[60,'60 sn'],[90,'90 sn'],[0,'Süresiz']].map(([v,x])=>el('option',{value:v,selected:v===store.get('sure',20),text:x})));
+      const S=SLIDES[this.i],sel=el('select',{id:'dur',onchange:e=>store.set('sure',+e.target.value)},[[20,'20 sn'],[30,'30 sn'],[40,'40 sn'],[60,'60 sn'],[90,'90 sn'],[0,'Süresiz']].map(([v,x])=>el('option',{value:v,selected:v===store.get('sure',30),text:x})));
       d.append(head('Sorular'),el('div',{class:'erow'},el('label',{for:'dur',text:'Süre'}),sel));
       for(const p of this.pollsOf(S)){const on=this.asked.includes(this.i+p.q);d.append(row(p.q,el('button',{class:'btn'+(on?' ghost':''),onclick:async()=>{d.close();if(this.isOpen(this.st.activity))await this.act('close',{activity_id:this.st.activity.id});this.open(p)},text:on?'Baştan aç':'Aç'})))}
     }else if(t==='hid'){d.append(head('Gizlenen kelimeler'));for(const w of this.hidden)d.append(row(trTitle(w),el('button',{class:'btn ghost',onclick:e=>{this.hidden.delete(w);this.keep();this.draw();e.target.closest('.erow').remove();if(!this.hidden.size)d.close()},text:'Geri getir'})));

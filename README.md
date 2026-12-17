@@ -28,7 +28,7 @@ Yıldız Teknik Üniversitesi, Sanat ve Tasarım Fakültesi, İletişim Tasarım
 
 | Tuş | İş |
 |---|---|
-| → | Sıradaki adım: soruyu aç → kapat → sonucu göster → sonraki slayt |
+| → | Sıradaki adım: oylamayı kapat → sonucu göster → sonraki soru → sonraki slayt. İlk soru slaytla birlikte kendiliğinden açılır |
 | ← | Önceki slayt |
 | Q | QR kodunu göster/kapat (geç gelenler için) |
 | S | Slayt listesi |

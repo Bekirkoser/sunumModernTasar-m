@@ -557,7 +557,7 @@ const SLIDES=[
  m:{t:'Yapay Zekâ ve Tasarım',p:'Bir tasarımı kimin ürettiğini bilmek, ona bakışımızı değiştirir mi?'},
  notes:{cues:['Herkes QR kodunu okutsun. Her katılımcı ızgarada bir kareyi renklendirir.','Izgara Vera Molnár’ın yönteminden esinle bu sunum için kodlandı: solda düzen, sağda bozulma.','Soruyu yüksek sesle sor, cevap alma. Cevabı deney verecek.'],ask:'Bir tasarımı kimin ürettiğini bilmek, ona bakışımızı değiştirir mi?',next:'Teoriden önce gözünüze güvenelim.'}},
 
-pair(1,{sec:65,notes:{cues:['→ tuşu sırayla soruyu açar, kapatır, sonucu gösterir. Önce estetik sorusu gelir.','Sonuçtan sonra → yeniden: “Hangisini insan tasarladı?” açılır.','Üretici bilgisi yalnızca bu ikinci soru açıklanınca görünür.'],ask:'Kararını neye bakarak verdin?',next:'Bir de bir nesneye bakalım.'}}),
+pair(1,{sec:65,notes:{cues:['Estetik sorusu slaytla birlikte açılır. → ile kapat, → ile sonucu göster.','Sonuçtan sonra → yeniden: “Hangisini insan tasarladı?” açılır.','Üretici bilgisi yalnızca bu ikinci soru açıklanınca görünür.'],ask:'Kararını neye bakarak verdin?',next:'Bir de bir nesneye bakalım.'}}),
 pair(2,{sec:65,notes:{cues:['Aynı sıra: estetik, sonra insan mı.','İnsan işi olan 1879 tarihli. Yapay zekâ ise daha “normal” bir çaydanlık üretti.','Aynı tarif verildi, model çapraz kulpu yapamadı.'],ask:'Tuhaf olan mı insana ait göründü, düzgün olan mı?',next:'Şimdi hızlanıyoruz, tek soru.'}}),
 pair(3,{sec:35,fast:1,notes:{cues:['Burada yalnızca “Hangisini insan tasarladı?” sorulur.','Barbier’in köşedeki G.B. imzasını sonuçtan sonra göster.'],next:'Sonuncusu.'}}),
 pair(4,{sec:35,fast:1,notes:{cues:['Tek soru: insan mı?','İnsan işi olan 1976 tarihli bir NASA çizimi.'],ask:'Dört turda ipuçların işe yaradı mı?',next:'Şimdi asıl soruya gelelim.'}}),
@@ -593,7 +593,7 @@ pair(4,{sec:35,fast:1,notes:{cues:['Tek soru: insan mı?','İnsan işi olan 1976
 {id:'bulut',title:'Yaratıcılığı tek bir kelimeyle nasıl tanımlarsınız?',kind:'cloud',color:'#FFC700',sec:160,bare:true,after:'Yapay zekâ bu özelliklerden hangilerine gerçekten sahip?',
  html:()=>`<header class="cq"><h1 data-q></h1><p data-cmeta></p></header><div data-cloud></div><p class="off-note">Canlı cevaplar için bağlantı gerekir.</p>`,
  m:{t:'Yaratıcılığı tek bir kelimeyle nasıl tanımlarsınız?',p:'Kelimeni düşün.'},
- notes:{cues:['→ ile kelimeleri topla, 60–90 saniye bekle. Kelimeler isimlerle birlikte düşer.','Uygunsuz kelimeye tıkla, ekrandan kalkar. Fareyi oynatınca çıkan “Gizlenenler” ile geri gelir.','Kapatınca soru değişir. Buluttan iki kelime seç ve sahibine sor.','Zaman kalırsa “deneyim” ve “niyet” gibi kelimeleri ayır.'],ask:'Yapay zekâ bu özelliklerden hangilerine gerçekten sahip?',next:'Margaret Boden yaratıcılığı üçe ayırıyor.'}},
+ notes:{cues:['Soru slaytla birlikte açılır, 60–90 saniye bekle. Kelimeler isimlerle birlikte düşer.','Uygunsuz kelimeye tıkla, ekrandan kalkar. Fareyi oynatınca çıkan “Gizlenenler” ile geri gelir.','Kapatınca soru değişir. Buluttan iki kelime seç ve sahibine sor.','Zaman kalırsa “deneyim” ve “niyet” gibi kelimeleri ayır.'],ask:'Yapay zekâ bu özelliklerden hangilerine gerçekten sahip?',next:'Margaret Boden yaratıcılığı üçe ayırıyor.'}},
 
 {id:'boden',title:'Yaratıcılığın üç yolu',color:'#FFC700',sec:50,
  html:()=>`<h1>Yaratıcılığın üç yolu</h1><div class="bd">
@@ -1114,19 +1114,20 @@ const Host={
     if(S.kind&&S.kind!=='final'){
       if(this.isOpen(a))return{t:S.kind==='cloud'?'Kelimeleri kapat →':'Oylamayı kapat →',f:()=>Date.now()-(this.openAt||0)<1500?null:this.act('close',{activity_id:a.id})};
       if(a?.kind==='poll'&&a.status!=='revealed')return{t:'Sonucu göster →',f:()=>this.act('reveal',{activity_id:a.id})};
-      const p=this.pollsOf(S).find(p=>p.main&&!this.asked.includes(this.i+p.q));if(p)return{t:S.kind==='cloud'?'Kelimeleri topla →':`Soruyu aç: ${p.q} →`,f:()=>this.open(p)};
+      const p=this.pollsOf(S).find(p=>p.main&&!this.asked.includes(this.i+p.q));if(p)return{auto:true,t:S.kind==='cloud'?'Kelimeleri topla →':`Soruyu aç: ${p.q} →`,f:()=>this.open(p)};
     }
     const n=S.backup?this.ret??MAIN-1:this.i+1;return S.backup||n<MAIN?{t:S.backup?'Ana akışa dön →':'Sonraki slayt →',f:()=>this.goto(n)}:{t:'Sunumun sonu'};
   },
-  async next(){if(this.st&&!this.busy)await this.plan().f?.()},
-  async back(){if(!this.st||this.st.phase!=='presenting'||this.busy)return;const t=SLIDES[this.i].backup?this.ret??0:this.i-1;if(t>=0)await this.goto(t)},
-  open(p){const S=SLIDES[this.i],cloud=S.kind==='cloud',d=store.get('sure',20);this.openAt=Date.now();
+  async next(){if(this.st&&!this.busy&&!this.going)await this.plan().f?.()},
+  async back(){if(!this.st||this.st.phase!=='presenting'||this.busy||this.going)return;const t=SLIDES[this.i].backup?this.ret??0:this.i-1;if(t>=0)await this.goto(t)},
+  open(p){const S=SLIDES[this.i],cloud=S.kind==='cloud',d=store.get('sure',30);this.openAt=Date.now();
     return this.act('open',{kind:cloud?'word_cloud':'poll',prompt:p.q,options:cloud?[]:S.opts,...(d?{duration_seconds:cloud?Math.max(d,90):d}:{})})},
   async goto(t){
     const a=this.st?.activity;if(this.st?.phase!=='presenting')return toast('Önce sunumu başlat.');if(t===this.i)return;
     if(this.isOpen(a)&&!await this.act('close',{activity_id:a.id}))return;
     if(SLIDES[t].backup&&!SLIDES[this.i].backup){this.ret=this.i;this.keep()}
-    return this.act('slide',{slide_index:t});
+    /* Etkinlikli slayta gelince ilk soru kendiliğinden açılır; daha önce sorulmuşsa açılmaz. */
+    this.going=true;try{const d=await this.act('slide',{slide_index:t});if(d&&this.i===t){const p=this.plan();if(p.auto)await p.f()}return d}finally{this.going=false}
   },
   async act(a,p={}){
     if(this.busy)return false;this.busy=true;
@@ -1141,7 +1142,7 @@ const Host={
       const q=el('div',{class:'qr'}),u=joinURL(this.code);q.innerHTML=qrSVG(u);d.append(head('Telefonunla katıl'));if(!isPublic())d.append(el('p',{class:'warnbox',text:'Bu adres herkese açık HTTPS değil. Telefonlar bu QR ile bağlanamaz.'}));
       d.append(q,el('p',{class:'bigcode',text:this.code}));
     }else if(t==='ask'){
-      const S=SLIDES[this.i],sel=el('select',{id:'dur',onchange:e=>store.set('sure',+e.target.value)},[[20,'20 sn'],[30,'30 sn'],[40,'40 sn'],[60,'60 sn'],[90,'90 sn'],[0,'Süresiz']].map(([v,x])=>el('option',{value:v,selected:v===store.get('sure',20),text:x})));
+      const S=SLIDES[this.i],sel=el('select',{id:'dur',onchange:e=>store.set('sure',+e.target.value)},[[20,'20 sn'],[30,'30 sn'],[40,'40 sn'],[60,'60 sn'],[90,'90 sn'],[0,'Süresiz']].map(([v,x])=>el('option',{value:v,selected:v===store.get('sure',30),text:x})));
       d.append(head('Sorular'),el('div',{class:'erow'},el('label',{for:'dur',text:'Süre'}),sel));
       for(const p of this.pollsOf(S)){const on=this.asked.includes(this.i+p.q);d.append(row(p.q,el('button',{class:'btn'+(on?' ghost':''),onclick:async()=>{d.close();if(this.isOpen(this.st.activity))await this.act('close',{activity_id:this.st.activity.id});this.open(p)},text:on?'Baştan aç':'Aç'})))}
     }else if(t==='hid'){d.append(head('Gizlenen kelimeler'));for(const w of this.hidden)d.append(row(trTitle(w),el('button',{class:'btn ghost',onclick:e=>{this.hidden.delete(w);this.keep();this.draw();e.target.closest('.erow').remove();if(!this.hidden.size)d.close()},text:'Geri getir'})));
