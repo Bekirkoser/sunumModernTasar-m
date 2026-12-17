@@ -911,7 +911,7 @@ const Host={
   },
   async goto(t){
     const a=this.st?.activity;if(this.st?.phase!=='presenting')return toast('Önce sunumu başlat.');if(t===this.i)return;
-    if(a?.status==='open'){
+    if(a?.status==='open'&&!(a.closes_at&&Date.parse(a.closes_at)<=srvNow())){
       if(this.skip!==a.id){this.skip=a.id;setTimeout(()=>this.skip=null,4000);return toast('Etkinlik hâlâ açık. Kapatıp ilerlemek için bir kez daha bas.')}
       if(!await this.act('close',{activity_id:a.id}))return}
     if(SLIDES[t].backup&&!SLIDES[this.i].backup){this.ret=this.i;this.keep()}
